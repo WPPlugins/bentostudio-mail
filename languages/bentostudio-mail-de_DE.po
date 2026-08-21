@@ -1,0 +1,723 @@
+# Bentostudio Mail German Translation
+msgid ""
+msgstr ""
+"Project-Id-Version: Bentostudio Mail 1.0.13\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-08 22:00:00+00:00\n"
+"PO-Revision-Date: 2026-07-08 22:00:00+00:00\n"
+"Last-Translator: Bento Studio <support@bentostudio.de>\n"
+"Language-Team: German <support@bentostudio.de>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;_x;esc_html__;esc_html_e;esc_attr__;esc_attr_e\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: node_modules\n"
+"X-Poedit-SearchPathExcluded-2: vendor\n"
+"Language: de_DE\n"
+"X-Generator: Poedit 3.0\n"
+
+#: modules/general/view.php:30
+msgctxt "dashboard subtitle"
+msgid "Welcome to the Bentostudio Mail dashboard. Here you will find an overview of all features, the current status of the SMTP connection, and a summary of email statistics."
+msgstr "Willkommen im Dashboard von Bentostudio Mail. Hier finden Sie eine Übersicht aller Funktionen, den aktuellen Status der SMTP-Verbindung sowie einen Auszug der E-Mail-Statistiken."
+
+#: modules/general/view.php:47
+msgctxt "dashboard card title"
+msgid "Mail Statistics"
+msgstr "E-Mail Statistik"
+
+#: modules/general/view.php:49
+msgctxt "dashboard card description"
+msgid "Evaluation of email sending and delivery rates."
+msgstr "Auswertung des E-Mail-Versands und der Zustellungsraten."
+
+#: modules/general/view.php:56
+msgctxt "dashboard statistics label"
+msgid "Sent"
+msgstr "Versendet"
+
+#: modules/general/view.php:60
+msgctxt "dashboard statistics label"
+msgid "Success Rate"
+msgstr "Erfolgsquote"
+
+#: modules/general/view.php:65
+msgctxt "dashboard action button"
+msgid "View Statistics"
+msgstr "Statistik ansehen"
+
+#: modules/general/view.php:77
+msgctxt "dashboard card title"
+msgid "SMTP Connection"
+msgstr "SMTP-Verbindung"
+
+#: modules/general/view.php:79
+msgctxt "dashboard card description"
+msgid "Status of the SMTP relay for your website email sending."
+msgstr "Status des SMTP-Relays für den E-Mail-Versand Ihrer Website."
+
+#: modules/general/view.php:83
+msgctxt "smtp status"
+msgid "Enabled"
+msgstr "Aktiviert"
+
+#: modules/general/view.php:86
+msgctxt "smtp status"
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: modules/general/view.php:91
+msgctxt "dashboard action button"
+msgid "Configure SMTP"
+msgstr "SMTP konfigurieren"
+
+#: modules/general/view.php:103
+msgctxt "dashboard card title"
+msgid "Plugin Setup"
+msgstr "Plugin Setup"
+
+#: modules/general/view.php:105
+msgctxt "dashboard card description"
+msgid "Security, role assignments, and statistics settings."
+msgstr "Sicherheit, Rollenzuweisungen und Einstellungen für die Statistik."
+
+#: modules/general/view.php:109
+msgctxt "dashboard card description"
+msgid "Role access and statistics settings."
+msgstr "Rollenzugriff und Statistikeinstellungen.."
+
+#: modules/general/view.php:113
+msgctxt "dashboard action button"
+msgid "Manage Settings"
+msgstr "Einstellungen verwalten"
+
+#: modules/general/view.php:124
+msgctxt "dashboard section title"
+msgid "Recent Activity (Summary)"
+msgstr "Letzte Aktivitäten (Auszug)"
+
+#: modules/general/view.php:133
+msgctxt "empty state message"
+msgid "No emails logged yet. Once WordPress sends an email, it will automatically appear here."
+msgstr "Noch keine E-Mails protokolliert. Sobald WordPress eine E-Mail versendet, erscheint sie hier automatisch."
+
+#: modules/general/view.php:139
+msgctxt "table header"
+msgid "Timestamp"
+msgstr "Zeitstempel"
+
+#: modules/general/view.php:140
+msgctxt "table header"
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: modules/general/view.php:141
+msgctxt "table header"
+msgid "Subject"
+msgstr "Betreff"
+
+#: modules/general/view.php:142
+msgctxt "table header"
+msgid "Source"
+msgstr "Quelle"
+
+#: modules/general/view.php:143
+msgctxt "table header"
+msgid "Sending Method"
+msgstr "Versandart"
+
+#: modules/general/view.php:144
+msgctxt "table header"
+msgid "Status"
+msgstr "Status"
+
+#: modules/general/view.php:151
+msgctxt "table row title"
+msgid "Click for details"
+msgstr "Klicken für Details"
+
+#: modules/general/view.php:160
+msgctxt "mail status"
+msgid "Successful"
+msgstr "Erfolgreich"
+
+#: modules/general/view.php:162
+msgctxt "mail status"
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: modules/general/view.php:172
+msgctxt "dashboard action button"
+msgid "View complete email log &rarr;"
+msgstr "Vollständiges E-Mail-Protokoll ansehen &rarr;"
+
+#: modules/statistik/view.php:33
+msgctxt "statistics page subtitle"
+msgid "Here you can see detailed statistics and the complete email log of the current WordPress system."
+msgstr "Hier sehen Sie detaillierte Statistiken und das vollständige E-Mail-Protokoll des aktuellen WordPress-Systems."
+
+#: modules/statistik/view.php:42
+msgctxt "statistics card title"
+msgid "Sent Emails"
+msgstr "Gesendete E-Mails"
+
+#: modules/statistik/view.php:44
+msgctxt "statistics card description"
+msgid "Total number of emails sent through the system."
+msgstr "Gesamtanzahl aller über das System versandten E-Mails."
+
+#: modules/statistik/view.php:50
+msgctxt "statistics card title"
+msgid "Success Rate"
+msgstr "Erfolgsquote"
+
+#: modules/statistik/view.php:52
+msgctxt "statistics card description"
+msgid "Share of successfully delivered emails."
+msgstr "Anteil erfolgreich zugestellter E-Mails."
+
+#: modules/statistik/view.php:57
+msgctxt "statistics card title"
+msgid "Failed"
+msgstr "Fehlerhaft"
+
+#: modules/statistik/view.php:59
+msgctxt "statistics card description"
+msgid "Number of failed email transmissions."
+msgstr "Anzahl fehlgeschlagener E-Mail-Übertragungen."
+
+#: modules/statistik/view.php:67
+msgctxt "statistics section title"
+msgid "Detailed Email Log"
+msgstr "Detailliertes E-Mail-Protokoll"
+
+#: modules/statistik/view.php:73
+msgctxt "empty state message"
+msgid "No emails logged yet. Once WordPress sends an email, it will automatically appear here."
+msgstr "Noch keine E-Mails protokolliert. Sobald WordPress eine E-Mail versendet, erscheint sie hier automatisch."
+
+#: modules/statistik/view.php:82
+msgctxt "table header"
+msgid "Timestamp"
+msgstr "Zeitstempel"
+
+#: modules/statistik/view.php:83
+msgctxt "table header"
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: modules/statistik/view.php:84
+msgctxt "table header"
+msgid "Subject"
+msgstr "Betreff"
+
+#: modules/statistik/view.php:85
+msgctxt "table header"
+msgid "Source"
+msgstr "Quelle"
+
+#: modules/statistik/view.php:86
+msgctxt "table header"
+msgid "Sending Method"
+msgstr "Versandart"
+
+#: modules/statistik/view.php:87
+msgctxt "table header"
+msgid "Status"
+msgstr "Status"
+
+#: modules/statistik/view.php:94
+msgctxt "table row title"
+msgid "Click for details"
+msgstr "Klicken für Details"
+
+#: modules/statistik/view.php:104
+msgctxt "mail status"
+msgid "Successful"
+msgstr "Erfolgreich"
+
+#: modules/statistik/view.php:106
+msgctxt "mail status"
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: modules/statistik/view.php:121
+#, php-format
+msgctxt "pagination"
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d Eintrag"
+msgstr[1] "%d Einträge"
+
+#: modules/statistik/view.php:136
+msgctxt "pagination"
+msgid "of"
+msgstr "von"
+
+#: modules/mail-settings/view.php:74
+msgctxt "smtp settings page subtitle"
+msgid "Configure SMTP connections and test email settings. These settings override the standard PHP mail function."
+msgstr "Konfigurieren Sie SMTP-Verbindungen und testen Sie die E-Mail-Einstellungen. Diese Einstellungen überschreiben die Standard-PHP-Mail-Funktion."
+
+#: modules/mail-settings/view.php:82
+msgctxt "conflict notice title"
+msgid "Possible conflicts detected"
+msgstr "Mögliche Konflikte erkannt"
+
+#: modules/mail-settings/view.php:85
+msgctxt "conflict notice description"
+msgid "The following active SMTP plugins may interfere with Bentostudio Mail email sending. Deactivate these plugins to avoid conflicts:"
+msgstr "Die folgenden aktiven SMTP-Plugins können den E-Mail-Versand von Bentostudio Mail beeinträchtigen. Deaktivieren Sie diese Plugins, um Konflikte zu vermeiden:"
+
+#: modules/mail-settings/view.php:103
+msgctxt "smtp settings card title"
+msgid "SMTP Connection"
+msgstr "SMTP Verbindung"
+
+#: modules/mail-settings/view.php:105
+msgctxt "smtp settings card description"
+msgid "Configure your SMTP connection data for reliable email sending."
+msgstr "Konfigurieren Sie Ihre SMTP-Verbindungsdaten für zuverlässigen E-Mail-Versand."
+
+#: modules/mail-settings/view.php:109
+msgctxt "smtp status"
+msgid "Enabled"
+msgstr "Aktiviert"
+
+#: modules/mail-settings/view.php:111
+msgctxt "smtp status"
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+#: modules/mail-settings/view.php:121
+msgctxt "smtp action button"
+msgid "Disable SMTP"
+msgstr "SMTP deaktivieren"
+
+#: modules/mail-settings/view.php:122 modules/mail-settings/view.php:128 modules/mail-settings/view.php:136
+msgctxt "smtp action button"
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: modules/mail-settings/view.php:127
+msgctxt "smtp action button"
+msgid "Enable SMTP"
+msgstr "SMTP aktivieren"
+
+#: modules/mail-settings/view.php:140
+msgctxt "smtp settings card title"
+msgid "SMTP Diagnosis"
+msgstr "SMTP Diagnose"
+
+#: modules/mail-settings/view.php:142
+msgctxt "smtp settings card description"
+msgid "Check the SMTP connection and identify issues."
+msgstr "Überprüfen Sie die SMTP-Verbindung und identifizieren Sie Probleme."
+
+#: modules/mail-settings/view.php:147
+msgctxt "smtp test result"
+msgid "Last test: Successful"
+msgstr "Letzter Test: Erfolgreich"
+
+#: modules/mail-settings/view.php:149
+msgctxt "smtp test result"
+msgid "Last test: Failed"
+msgstr "Letzter Test: Fehlgeschlagen"
+
+#: modules/mail-settings/view.php:152
+msgctxt "smtp test status"
+msgid "Ready for testing"
+msgstr "Bereit zur Prüfung"
+
+#: modules/mail-settings/view.php:161
+msgctxt "smtp action button"
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+#: modules/mail-settings/view.php:172
+msgctxt "smtp settings card title"
+msgid "Test Email"
+msgstr "Test-E-Mail"
+
+#: modules/mail-settings/view.php:174
+msgctxt "smtp settings card description"
+msgid "Send a test email to your address to verify the configuration."
+msgstr "Senden Sie eine Test-E-Mail an Ihre Adresse, um die Konfiguration zu überprüfen."
+
+#: modules/mail-settings/view.php:181
+msgctxt "smtp test form label"
+msgid "Recipient address"
+msgstr "Empfänger-Adresse"
+
+#: modules/mail-settings/view.php:186
+msgctxt "smtp test action button"
+msgid "Send test"
+msgstr "Test senden"
+
+#: modules/mail-settings/view.php:197
+msgctxt "smtp test log section title"
+msgid "SMTP Connection Test – Log"
+msgstr "SMTP Verbindungstest – Protokoll"
+
+#: modules/mail-settings/view.php:203 modules/mail-settings/view.php:207
+msgctxt "smtp test result message"
+msgid "Connection established successfully."
+msgstr "Verbindung erfolgreich hergestellt."
+
+#: modules/mail-settings/view.php:207 modules/mail-settings/view.php:211
+msgctxt "smtp test error message"
+msgid "Connection failed."
+msgstr "Verbindung fehlgeschlagen."
+
+#: modules/mail-settings/view.php:216
+msgctxt "smtp configuration section title"
+msgid "SMTP Configuration"
+msgstr "SMTP Konfiguration"
+
+#: modules/mail-settings/view.php:228
+msgctxt "smtp form field label"
+msgid "SMTP Host"
+msgstr "SMTP Host"
+
+#: modules/mail-settings/view.php:234
+msgctxt "smtp form field label"
+msgid "SMTP Port"
+msgstr "SMTP Port"
+
+#: modules/mail-settings/view.php:240
+msgctxt "smtp form field label"
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+#: modules/mail-settings/view.php:243
+msgctxt "smtp encryption option"
+msgid "None"
+msgstr "Keine"
+
+#: modules/mail-settings/view.php:244
+msgctxt "smtp encryption option"
+msgid "TLS"
+msgstr "TLS"
+
+#: modules/mail-settings/view.php:245
+msgctxt "smtp encryption option"
+msgid "SSL"
+msgstr "SSL"
+
+#: modules/mail-settings/view.php:252
+msgctxt "smtp form field label"
+msgid "SMTP Authentication"
+msgstr "SMTP Authentifizierung"
+
+#: modules/mail-settings/view.php:255
+msgctxt "smtp form field description"
+msgid "Authentication required for SMTP."
+msgstr "Authentifizierung für SMTP erforderlich."
+
+#: modules/mail-settings/view.php:261
+msgctxt "smtp form field label"
+msgid "SMTP Username"
+msgstr "SMTP Benutzername"
+
+#: modules/mail-settings/view.php:269
+msgctxt "smtp form field label"
+msgid "SMTP Password"
+msgstr "SMTP Passwort"
+
+#: modules/mail-settings/view.php:277
+msgctxt "smtp form field label"
+msgid "Sender Email"
+msgstr "Absender-E-Mail"
+
+#: modules/mail-settings/view.php:283
+msgctxt "smtp form field label"
+msgid "Sender Name"
+msgstr "Absender-Name"
+
+#: modules/mail-settings/view.php:291
+msgctxt "smtp form action button"
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: modules/plugin-settings/view.php:47
+msgctxt "settings notice"
+msgid "All log entries have been deleted."
+msgstr "Alle Protokolleinträge wurden gelöscht."
+
+#: modules/plugin-settings/view.php:60 modules/plugin-settings/view.php:80 modules/plugin-settings/view.php:112 modules/plugin-settings/view.php:134
+msgctxt "settings tab title"
+msgid "Statistics"
+msgstr "Statistik"
+
+#: modules/plugin-settings/view.php:69
+msgctxt "settings checkbox label"
+msgid "Enable statistics"
+msgstr "Statistik aktivieren"
+
+#: modules/plugin-settings/view.php:72
+msgctxt "settings field description"
+msgid "When disabled, no emails will be stored in the log anymore (existing entries will be preserved)."
+msgstr "Wenn deaktiviert, werden keine E-Mails mehr im Protokoll gespeichert (bereits vorhandene Einträge bleiben erhalten)."
+
+#: modules/plugin-settings/view.php:85
+msgctxt "settings fieldset legend"
+msgid "Types to store"
+msgstr "Zu speichernde Typen"
+
+#: modules/plugin-settings/view.php:92
+msgctxt "settings checkbox label"
+msgid "Delivered (Success)"
+msgstr "Zugestellt (Erfolg)"
+
+#: modules/plugin-settings/view.php:100
+msgctxt "settings checkbox label"
+msgid "Not delivered (Failed)"
+msgstr "Nicht zugestellt (Fehlgeschlagen)"
+
+#: modules/plugin-settings/view.php:104
+msgctxt "settings field description"
+msgid "Select at least one type to get a meaningful log."
+msgstr "Mindestens einen Typ auswählen, um ein sinnvolles Protokoll zu erhalten."
+
+#: modules/plugin-settings/view.php:113
+msgctxt "settings field label"
+msgid "Max. storage duration"
+msgstr "Max. Speicherdauer"
+
+#: modules/plugin-settings/view.php:124
+msgctxt "settings field suffix"
+msgid "days"
+msgstr "Tage"
+
+#: modules/plugin-settings/view.php:126
+msgctxt "settings field description"
+msgid "Entries older than N days will be automatically deleted. 0 = no time limit."
+msgstr "Einträge älter als N Tage werden automatisch gelöscht. 0 = keine zeitliche Begrenzung."
+
+#: modules/plugin-settings/view.php:135
+msgctxt "settings field label"
+msgid "Max. number of entries"
+msgstr "Max. Anzahl Einträge"
+
+#: modules/plugin-settings/view.php:148
+msgctxt "settings field description"
+msgid "If more entries exist, the oldest ones will be automatically removed. Leave empty for the default limit of 10,000 entries."
+msgstr "Sind mehr Einträge vorhanden, werden die ältesten automatisch entfernt. Leer lassen für das Standardlimit von 10.000 Einträgen."
+
+#: modules/plugin-settings/view.php:161
+msgctxt "settings section title"
+msgid "Delete log"
+msgstr "Protokoll löschen"
+
+#: modules/plugin-settings/view.php:163
+msgctxt "settings field description"
+msgid "Permanently deletes all stored email log entries. The settings will be preserved."
+msgstr "Löscht alle gespeicherten E-Mail-Protokolleinträge unwiderruflich. Die Einstellungen bleiben erhalten."
+
+#: modules/plugin-settings/view.php:171
+msgctxt "settings confirmation dialog"
+msgid "Really delete all log entries? This action cannot be undone."
+msgstr "Wirklich alle Protokolleinträge löschen? Diese Aktion kann nicht rückgängig gemacht werden."
+
+#: modules/plugin-settings/view.php:173
+msgctxt "settings action button"
+msgid "Delete all entries"
+msgstr "Alle Einträge löschen"
+
+#: modules/plugin-settings/view.php:183
+msgctxt "settings page description"
+msgid "Here you can configure the roles for the plugin navigation elements."
+msgstr "Hier können die Rollen für die Navigationselemente des Plugins konfiguriert werden."
+
+#: modules/plugin-settings/view.php:184
+msgctxt "settings page description"
+msgid "Administrators always have access."
+msgstr "Administratoren haben immer Zugriff."
+
+#: modules/plugin-settings/view.php:189
+msgctxt "settings role selector label"
+msgid "Main item Bentostudio Mail"
+msgstr "Hauptpunkt Bentostudio Mail"
+
+#: modules/plugin-settings/view.php:207
+msgctxt "settings role selector label"
+msgid "Subitem Statistics"
+msgstr "Unterpunkt Statistik"
+
+#: modules/plugin-settings/view.php:225
+msgctxt "settings role selector label"
+msgid "Subitem SMTP Settings"
+msgstr "Unterpunkt SMTP-Settings"
+
+#: modules/plugin-settings/view.php:243
+msgctxt "settings role selector label"
+msgid "Subitem Plugin Setup"
+msgstr "Unterpunkt Plugin Setup"
+
+#: modules/plugin-settings/functions.php:187
+msgctxt "permission error"
+msgid "No permission."
+msgstr "Keine Berechtigung."
+
+#: modules/statistik/functions.php:175
+msgctxt "permission error"
+msgid "No permission."
+msgstr "Keine Berechtigung."
+
+#: modules/statistik/functions.php:185
+msgctxt "validation error"
+msgid "Invalid ID."
+msgstr "Ungültige ID."
+
+#: modules/statistik/functions.php:194
+msgctxt "not found error"
+msgid "Entry not found."
+msgstr "Eintrag nicht gefunden."
+
+#: modules/statistik/structure/detection-rules.php:12
+msgctxt "mail source label"
+msgid "unknown"
+msgstr "unbekannt"
+
+#: inc/class-admin-menu.php:51 inc/class-admin-menu.php:52
+msgctxt "admin menu item"
+msgid "Overview"
+msgstr "Überblick"
+
+#: inc/class-admin-menu.php:60 inc/class-admin-menu.php:61
+msgctxt "admin menu item"
+msgid "Statistics"
+msgstr "Statistik"
+
+#: inc/class-admin-menu.php:69 inc/class-admin-menu.php:70
+msgctxt "admin menu item"
+msgid "SMTP Settings"
+msgstr "SMTP-Einstellungen"
+
+#: inc/class-admin-menu.php:125
+msgctxt "email detail modal"
+msgid "(no subject)"
+msgstr "(kein Betreff)"
+
+#: inc/class-admin-menu.php:126
+msgctxt "email detail modal"
+msgid "(no content)"
+msgstr "(kein Inhalt)"
+
+#: inc/class-admin-menu.php:127
+msgctxt "email detail modal status"
+msgid "Sent"
+msgstr "Gesendet"
+
+#: inc/class-admin-menu.php:128
+msgctxt "email detail modal status"
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: inc/class-admin-menu.php:129
+msgctxt "email detail modal error"
+msgid "Error loading details."
+msgstr "Fehler beim Laden der Details."
+
+#: inc/class-admin-menu.php:144
+msgctxt "admin page title"
+msgid "Bentostudio Mail Overview"
+msgstr "Bentostudio Mail Überblick"
+
+#: inc/class-admin-menu.php:183
+msgctxt "modal button aria-label"
+msgid "Close"
+msgstr "Schließen"
+
+#: inc/class-admin-menu.php:194
+msgctxt "modal loading text"
+msgid "Loading details…"
+msgstr "Lade Details…"
+
+#: inc/class-admin-menu.php:211
+msgctxt "email detail section title"
+msgid "Email headers"
+msgstr "E-Mail-Header"
+
+#: inc/class-admin-menu.php:217
+msgctxt "email detail section title"
+msgid "Email content (body)"
+msgstr "E-Mail-Inhalt (Body)"
+
+#: inc/class-admin-menu.php:218
+msgctxt "email detail iframe title"
+msgid "Email content"
+msgstr "E-Mail-Inhalt"
+
+#: inc/class-admin-menu.php:238
+msgctxt "admin page title"
+msgid "Statistics"
+msgstr "Statistik"
+
+#: inc/class-admin-menu.php:266
+msgctxt "admin page title"
+msgid "SMTP Settings"
+msgstr "SMTP-Einstellungen"
+
+#: inc/class-admin-menu.php:294
+msgctxt "settings tab title"
+msgid "Role assignment"
+msgstr "Rollenzuweisung"
+
+#: inc/class-admin-menu.php:295
+msgctxt "settings tab title"
+msgid "Statistics settings"
+msgstr "Statistik-Einstellungen"
+
+#: modules/mail-settings/functions.php:184
+msgctxt "smtp toggle success message"
+msgid "SMTP has been enabled."
+msgstr "SMTP wurde aktiviert."
+
+#: modules/mail-settings/functions.php:186
+msgctxt "smtp toggle success message"
+msgid "SMTP has been disabled."
+msgstr "SMTP wurde deaktiviert."
+
+#: modules/mail-settings/functions.php:226
+msgctxt "smtp test error"
+msgid "No SMTP host configured. Please save your settings first."
+msgstr "Kein SMTP-Host konfiguriert. Bitte speichern Sie Ihre Einstellungen zuerst."
+
+#: modules/mail-settings/functions.php:248
+msgctxt "smtp test socket error"
+msgid "Socket connection failed.\nHost: %1$s\nPort: %2$d\nError: %3$s"
+msgstr "Socket-Verbindung fehlgeschlagen.\nHost: %1$s\nPort: %2$d\nFehler: %3$s"
+
+#: modules/mail-settings/functions.php:321
+msgctxt "smtp test success message"
+msgid "Connection successful to %1$s:%2$d\n\n"
+msgstr "Verbindung erfolgreich zu %1$s:%2$d\n\n"
+
+#: modules/mail-settings/functions.php:366
+msgctxt "smtp test email error"
+msgid "Please enter a valid recipient e-mail address before sending a test."
+msgstr "Bitte geben Sie eine gültige Empfänger-E-Mail-Adresse ein, bevor Sie einen Test senden."
+
+#: modules/mail-settings/functions.php:373
+msgctxt "smtp test email subject"
+msgid "Bentostudio Mail Test Success"
+msgstr "Bentostudio Mail Test Erfolg"
+
+#: modules/mail-settings/functions.php:377
+msgctxt "smtp test email body"
+msgid "This is an automated test e-mail dispatched by Bentostudio Mail.\n\nSite: %s\n\nIf you received this message, your SMTP configuration is working correctly."
+msgstr "Dies ist eine automatische Test-E-Mail von Bentostudio Mail.\n\nWebsite: %s\n\nWenn Sie diese Nachricht erhalten haben, funktioniert Ihre SMTP-Konfiguration korrekt."
+
+#: modules/mail-settings/functions.php:390
+msgctxt "smtp test email success"
+msgid "Test e-mail sent successfully to %s."
+msgstr "Test-E-Mail erfolgreich an %s gesendet."
+
+#: modules/mail-settings/functions.php:397
+msgctxt "smtp test email error"
+msgid "Test e-mail could not be sent. Please verify your SMTP credentials and connection."
+msgstr "Test-E-Mail konnte nicht gesendet werden. Bitte überprüfen Sie Ihre SMTP-Anmeldeinformationen und Verbindung."

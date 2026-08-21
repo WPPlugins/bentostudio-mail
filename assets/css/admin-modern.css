@@ -1,0 +1,801 @@
+/**
+ * Modern & Light Face-Lift für WordPress Core UI Elemente
+ * Bentostudio Mail Plugin
+ */
+
+:root {
+    /* Primary Colors */
+    --wp-primary-blue: #3858e9;
+    --wp-primary-blue-hover: #3071b0;
+    --wp-secondary-blue: #007cba;
+    --wp-light-blue-bg: #eef1fb;
+    --wp-active-code-bg: #d8dbf1;
+
+    /* Text Colors */
+    --wp-text-dark: #1d2327;
+    --wp-text-secondary: #646970;
+    --wp-text-slate: #475569;
+    --wp-text-muted: #8c8f94;
+    --wp-text-description: #50575e;
+    --wp-text-inactive: #666666;
+
+    /* Backgrounds & Borders */
+    --wp-bg-white: #ffffff;
+    --wp-bg-light: #f8f9fa;
+    --wp-bg-gray: #f0f0f1;
+    --wp-bg-light-gray: #f6f6f6;
+    --wp-border-light: #e2e8f0;
+    --wp-border-lighter: #f1f5f9;
+    --wp-border-gray: #ccd0d4;
+    --wp-border-tile: #dcdcde;
+    --wp-border-inactive: #cccccc;
+    --wp-table-header-bg: #f8fafc;
+
+    /* Semantic Colors (Success, Warning, Error) */
+    --wp-success-bg: #e8f5e9;
+    --wp-success-text: #2e7d32;
+    --wp-success-alt-bg: #d1e7dd;
+    --wp-success-alt-text: #0f5132;
+
+    --wp-warning-bg: #fff3e0;
+    --wp-warning-text: #ef6c00;
+    --wp-warning-alt-bg: #fff3cd;
+    --wp-warning-alt-text: #664d03;
+
+    --wp-error-bg: #ffebee;
+    --wp-error-text: #c62828;
+
+    /* Material Design Shadows & Elements */
+    --wp-material-bg: var(--wp-bg-gray);
+    --wp-material-card: var(--wp-bg-white);
+    --wp-material-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05), 0px 1px 2px rgba(0, 0, 0, 0.1);
+    --wp-material-shadow-hover: 0px 8px 16px rgba(0, 0, 0, 0.06), 0px 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ==========================================================================
+   1. Globale Optimierung & Whitespace
+   ========================================================================== */
+.wrap {
+    margin: 24px 20px 0 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap h1 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   2. Native Tabs modernisieren (nav-tab-wrapper)
+   ========================================================================== */
+.wrap .nav-tab-wrapper {
+    border-bottom: 2px solid var(--wp-border-light);
+    margin-bottom: 24px;
+    background: transparent;
+    padding-top: 0;
+}
+
+.wrap .nav-tab {
+    background: transparent !important;
+    border: none !important;
+    margin: 0 24px 0 0 !important;
+    padding: 8px 0 12px 0 !important;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--wp-text-secondary);
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.wrap .nav-tab:hover {
+    color: var(--wp-primary-blue);
+}
+
+.wrap .nav-tab-active {
+    color: var(--wp-text-dark) !important;
+    font-weight: 600;
+}
+
+.wrap .nav-tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--wp-primary-blue);
+}
+
+/* ==========================================================================
+   3. Material Design Grid & Cards (Modern Tiles)
+   ========================================================================== */
+.wp-material-dashboard {
+    margin: 24px 20px 0 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.wp-material-dashboard .md-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.wp-material-dashboard .md-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    color: var(--wp-text-dark);
+}
+
+.wp-material-dashboard .md-version {
+    background: var(--wp-border-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.wp-material-dashboard .md-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.wp-material-dashboard .md-card {
+    background: var(--wp-material-card);
+    border-radius: 8px;
+    box-shadow: var(--wp-material-shadow);
+    transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s ease;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+
+}
+
+.wp-material-dashboard .column-3 .md-card {
+    max-width: 500px;
+}
+
+.wp-material-dashboard a.md-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--wp-material-shadow-hover);
+    color: inherit;
+}
+
+.wp-material-dashboard .md-card-content {
+    padding: 24px;
+    flex-grow: 1;
+}
+
+.wp-material-dashboard .md-card-content h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 12px 0;
+    padding: 0;
+    color: var(--wp-text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wp-material-dashboard .md-card-content p {
+    color: var(--wp-text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 20px 0;
+}
+
+.wp-material-dashboard .md-card-value {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--wp-primary-blue);
+    margin-bottom: 10px;
+    padding: 25px 0 10px 0;
+}
+
+/* --- Card Value Color Variants --- */
+.bentostudiomail-wrap .md-card-value[data-color="warning"],
+.bentostudiomail-wrap .md-card-value[data-color="warning"] + * {
+    color: var(--wp-warning-text);
+}
+
+.bentostudiomail-wrap .md-card-value[data-color="error"],
+.bentostudiomail-wrap .md-card-value[data-color="error"] + * {
+    color: var(--wp-error-text);
+}
+
+.bentostudiomail-wrap .md-card-value[data-color="success"],
+.bentostudiomail-wrap .md-card-value[data-color="success"] + * {
+    color: var(--wp-success-text);
+}
+
+/* --- Success Rate Percent Sign --- */
+.bentostudiomail-wrap .md-card-value[data-color="success"]::after {
+    color: var(--wp-success-text);
+}
+
+.wp-material-dashboard .md-card-actions {
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid var(--wp-bg-gray);
+    padding-top: 16px;
+    margin-top: 16px;
+    margin-left: -8px;
+}
+
+.wp-material-dashboard .md-card-actions-direct {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+
+.wp-material-dashboard .md-card-actions .button {
+    box-shadow: none !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+/* ==========================================================================
+   4. Status Indicators
+   ========================================================================== */
+.wp-material-dashboard .md-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.wp-material-dashboard .md-status.active {
+    background-color: var(--wp-success-bg);
+    color: var(--wp-success-text);
+}
+
+.wp-material-dashboard .md-status.inactive {
+    background-color: var(--wp-error-bg);
+    color: var(--wp-error-text);
+}
+
+.wp-material-dashboard .md-status::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.wp-material-dashboard .md-status.active::before {
+    background-color: var(--wp-success-text);
+}
+
+.wp-material-dashboard .md-status.inactive::before {
+    background-color: var(--wp-error-text);
+}
+
+/* ==========================================================================
+   5. Buttons flachbügeln
+   ========================================================================== */
+.wp-material-dashboard .button {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   6. Table styles
+   ========================================================================== */
+.wp-material-dashboard .wp-list-table.widefat {
+    border: 1px solid var(--wp-border-light) !important;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.02) !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    border-collapse: separate;
+}
+
+.wp-material-dashboard .wp-list-table thead th {
+    background: var(--wp-table-header-bg) !important;
+    border-bottom: 1px solid var(--wp-border-light) !important;
+    padding: 12px 12px !important;
+    font-weight: 600 !important;
+    color: var(--wp-text-slate) !important;
+}
+
+.wp-material-dashboard .wp-list-table tbody td,
+.wp-material-dashboard .wp-list-table tbody th {
+    padding: 10px 12px !important;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--wp-border-lighter) !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wp-material-dashboard .wp-list-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* ==========================================================================
+   7. Notices
+   ========================================================================== */
+.wp-material-dashboard .notice {
+    border-left-color: var(--wp-primary-blue) !important;
+    background: var(--wp-light-blue-bg) !important;
+    padding: 12px 16px !important;
+    margin: 0 0 20px 0 !important;
+}
+.wp-material-dashboard .notice p {
+    color: #000 !important;
+}
+.wp-material-dashboard .notice strong {
+    font-weight: 400 !important;
+}
+.wp-material-dashboard .notice-success {
+    border-left-color: var(--wp-success-text) !important;
+    background: var(--wp-success-bg) !important;
+}
+
+/* ==========================================================================
+   8. Inline Style Consolidation (from view templates)
+   ========================================================================== */
+
+/* --- Typography & Text Styles --- */
+.bentostudiomail-wrap p,
+.bentostudiomail-module-panel p {
+    color: var(--wp-text-secondary);
+    font-size: 14px;
+    margin-bottom: 24px;
+    max-width: 800px;
+}
+.notice p {
+    margin-bottom: 6.5px;
+}
+
+.bentostudiomail-wrap h2,
+.bentostudiomail-module-panel h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    color: var(--wp-text-dark);
+}
+
+/* --- Grid & Header Spacing --- */
+.bentostudiomail-wrap .md-header {
+    margin-top: 30px;
+    margin-bottom: 16px;
+}
+
+.bentostudiomail-wrap .md-grid {
+    margin-bottom: 20px;
+}
+
+/* --- Card Content Spacing --- */
+.bentostudiomail-wrap .md-card-content div[style*="margin-bottom: 20px"] {
+    margin-bottom: 20px;
+}
+
+/* --- Card Actions --- */
+.bentostudiomail-wrap .md-card-actions a.button,
+.bentostudiomail-wrap .md-card-actions .button {
+    margin-left: 8px !important;
+}
+
+
+
+/* --- Panel Containers --- */
+.bentostudiomail-wrap .bentostudiomail-module-panel {
+    background: var(--wp-bg-white);
+    border: 1px solid var(--wp-border-light);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+/* --- Notice Inline Variants --- */
+.bentostudiomail-wrap .notice.inline {
+    margin: 0 0 16px;
+}
+
+.bentostudiomail-wrap .notice-success.inline {
+    margin: 0 0 16px;
+}
+
+.bentostudiomail-wrap .notice-error.inline {
+    margin: 0 0 16px;
+}
+
+/* --- Preformatted Log Block --- */
+.bentostudiomail-wrap pre {
+    background: var(--wp-border-light) !important;
+    color: #000000 !important;
+    padding: 16px;
+    border-radius: 4px;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* --- Form Table Labels --- */
+.bentostudiomail-wrap label[style*="display:block"] {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* --- Dashicon Spacing --- */
+.bentostudiomail-wrap .dashicons {
+    margin-right: 6px;
+}
+
+/* --- Button Secondary Spacing --- */
+.bentostudiomail-wrap .button.button-secondary[style*="margin-left"] {
+    margin-left: 8px !important;
+}
+
+/* ==========================================================================
+   9. Conflict Notice
+   ========================================================================== */
+.bentostudiomail-wrap .bentostudiomail-conflict-notice {
+    background: var(--wp-warning-bg);
+    border-left: 4px solid var(--wp-warning-text);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.bentostudiomail-wrap .bentostudiomail-conflict-notice__headline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wp-warning-text);
+    margin: 0 0 8px 0 !important;
+    max-width: none;
+}
+
+.bentostudiomail-wrap .bentostudiomail-conflict-notice__headline .dashicons {
+    color: var(--wp-warning-text);
+    margin-right: 0;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.bentostudiomail-wrap .bentostudiomail-conflict-notice__text {
+    font-size: 13px;
+    color: var(--wp-warning-alt-text);
+    margin: 0 0 10px 0 !important;
+    max-width: none;
+}
+
+.bentostudiomail-wrap .bentostudiomail-conflict-notice__list {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.bentostudiomail-wrap .bentostudiomail-conflict-notice__list li {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--wp-warning-alt-text);
+    background: var(--wp-warning-alt-bg);
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin-bottom: 4px;
+    display: inline-block;
+    list-style: none;
+    margin-left: -20px;
+}
+
+/* ==========================================================================
+   10. Mail Log Table
+   ========================================================================== */
+
+/* Clickable log rows */
+.bentostudiomail-mail-log-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.bentostudiomail-mail-log-row:hover td,
+.bentostudiomail-mail-log-row:focus td {
+    background-color: var(--wp-light-blue-bg) !important;
+    outline: none;
+}
+
+.bentostudiomail-mail-log-row:focus {
+    outline: 2px solid var(--wp-primary-blue);
+    outline-offset: -2px;
+}
+
+/* Failed row – subtle red tint */
+.bentostudiomail-row-failed td {
+    background-color: #fff8f8 !important;
+}
+
+.bentostudiomail-row-failed:hover td,
+.bentostudiomail-row-failed:focus td {
+    background-color: #ffeeee !important;
+}
+
+/* Timestamp – monospace for alignment */
+.bentostudiomail-timestamp {
+    font-variant-numeric: tabular-nums;
+    color: var(--wp-text-secondary);
+}
+
+/* Source label badge */
+.bentostudiomail-source-label {
+    display: inline-block;
+    background: var(--wp-bg-gray);
+    color: var(--wp-text-slate);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Sending method code chip */
+.bentostudiomail-method-code {
+    background: var(--wp-bg-light) !important;
+    color: var(--wp-text-slate);
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    border: 1px solid var(--wp-border-light);
+}
+
+/* Status badge */
+.bentostudiomail-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.bentostudiomail-status-badge .dashicons {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+}
+
+.bentostudiomail-status-sent {
+    color: var(--wp-success-text);
+}
+
+.bentostudiomail-status-failed {
+    color: var(--wp-error-text);
+}
+
+/* ==========================================================================
+   11. Mail Detail Modal
+   ========================================================================== */
+
+/* Overlay backdrop */
+.bentostudiomail-detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100100;                        /* above WP admin bar (99999) */
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Dialog box */
+.bentostudiomail-detail-modal {
+    background: var(--wp-bg-white);
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: bentostudiomail-modal-in 0.2s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@keyframes bentostudiomail-modal-in {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0);   }
+}
+
+/* Modal header bar */
+.bentostudiomail-detail-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--wp-border-light);
+    background: var(--wp-table-header-bg);
+    flex-shrink: 0;
+}
+
+.bentostudiomail-detail-header-icon {
+    color: var(--wp-primary-blue);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.bentostudiomail-detail-modal-title {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--wp-text-dark);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+/* Close button */
+.bentostudiomail-detail-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: var(--wp-text-secondary);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.bentostudiomail-detail-close:hover {
+    background: var(--wp-bg-gray);
+    color: var(--wp-error-text);
+}
+
+.bentostudiomail-detail-close:focus {
+    outline: 2px solid var(--wp-primary-blue);
+    outline-offset: 1px;
+}
+
+.bentostudiomail-detail-close .dashicons {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+}
+
+/* Scrollable body */
+.bentostudiomail-detail-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+/* Loading state */
+.bentostudiomail-detail-loading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--wp-text-secondary);
+    font-size: 14px;
+    padding: 16px 0;
+}
+
+/* Meta info grid */
+.bentostudiomail-detail-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--wp-border-light);
+    border: 1px solid var(--wp-border-light);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 0 20px 0;
+}
+
+.bentostudiomail-detail-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 14px;
+    background: var(--wp-bg-white);
+}
+
+.bentostudiomail-detail-meta dt {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--wp-text-muted);
+    margin: 0;
+}
+
+.bentostudiomail-detail-meta dd {
+    font-size: 13px;
+    color: var(--wp-text-dark);
+    margin: 0;
+    word-break: break-all;
+    line-height: 1.4;
+}
+
+/* Error message box */
+.bentostudiomail-detail-error-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--wp-error-bg);
+    border-left: 4px solid var(--wp-error-text);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    color: var(--wp-error-text);
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.bentostudiomail-detail-error-box .dashicons {
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Section wrapper */
+.bentostudiomail-detail-section {
+    margin-bottom: 20px;
+}
+
+.bentostudiomail-detail-section-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--wp-text-muted);
+    margin: 0 0 8px 0;
+    padding: 0;
+}
+
+/* Header dump – override global pre */
+.bentostudiomail-detail-headers {
+    background:  var(--wp-border-light);
+    color: var(--wp-text-dark);
+    padding: 14px 16px !important;
+    border-radius: 6px !important;
+    line-height: 1.7 !important;
+    max-height: 200px !important;
+    overflow-y: auto !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    margin: 0 !important;
+}
+
+/* Sandboxed iframe for e-mail body */
+.bentostudiomail-detail-iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 1px solid var(--wp-border-light);
+    border-radius: 6px;
+    background: #ffffff;
+}

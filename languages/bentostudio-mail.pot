@@ -1,0 +1,603 @@
+# Bentostudio Mail Translation Template
+# This file is generated from the plugin source code.
+# It contains all translatable strings for the Bentostudio Mail plugin.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Bentostudio Mail 1.0.13\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-08 20:44+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Bento Studio <support@bentostudio.de>\n"
+"Language-Team: Bento Studio <support@bentostudio.de>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;_x;esc_html__;esc_html_e;esc_attr__;esc_attr_e\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: node_modules\n"
+"X-Poedit-SearchPathExcluded-2: vendor\n"
+"\n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Loco https://localise.biz/"
+
+#. %d: total number of log entries
+#: modules/statistik/view.php:121
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/class-admin-menu.php:126
+msgid "(no content)"
+msgstr ""
+
+#: inc/class-admin-menu.php:125
+msgid "(no subject)"
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"A modular WordPress mail management plugin with SMTP diagnostics, mail "
+"logging, and statistics."
+msgstr ""
+
+#: modules/plugin-settings/view.php:184
+msgid "Administrators always have access."
+msgstr ""
+
+#: modules/plugin-settings/view.php:47
+msgid "All log entries have been deleted."
+msgstr ""
+
+#: modules/mail-settings/view.php:257
+msgid "Authentication required for SMTP."
+msgstr ""
+
+#: modules/mail-settings/view.php:163
+msgid "Check now"
+msgstr ""
+
+#: modules/mail-settings/view.php:144
+msgid "Check the SMTP connection and identify issues."
+msgstr ""
+
+#: modules/statistik/view.php:94 modules/general/view.php:151
+msgid "Click for details"
+msgstr ""
+
+#: inc/class-admin-menu.php:183
+msgid "Close"
+msgstr ""
+
+#: modules/general/view.php:91
+msgid "Configure SMTP"
+msgstr ""
+
+#: modules/mail-settings/view.php:76
+msgid ""
+"Configure SMTP connections and test email settings. These settings override "
+"the standard PHP mail function."
+msgstr ""
+
+#: modules/mail-settings/view.php:107
+msgid "Configure your SMTP connection data for reliable email sending."
+msgstr ""
+
+#: modules/mail-settings/view.php:205
+msgid "Connection established successfully."
+msgstr ""
+
+#: modules/mail-settings/view.php:209
+msgid "Connection failed."
+msgstr ""
+
+#. 1: SMTP host 2: port
+#: modules/mail-settings/functions.php:321
+#, php-format
+msgid ""
+"Connection successful to %1$s:%2$d\n"
+"\n"
+msgstr ""
+
+#: modules/plugin-settings/view.php:124
+msgid "days"
+msgstr ""
+
+#: modules/plugin-settings/view.php:173
+msgid "Delete all entries"
+msgstr ""
+
+#: modules/plugin-settings/view.php:161
+msgid "Delete log"
+msgstr ""
+
+#: modules/plugin-settings/view.php:92
+msgid "Delivered (Success)"
+msgstr ""
+
+#: modules/statistik/view.php:67
+msgid "Detailed Email Log"
+msgstr ""
+
+#: modules/mail-settings/view.php:123
+msgid "Disable SMTP"
+msgstr ""
+
+#: modules/mail-settings/view.php:113
+msgid "Disabled"
+msgstr ""
+
+#: inc/class-admin-menu.php:218
+msgid "Email content"
+msgstr ""
+
+#: inc/class-admin-menu.php:217
+msgid "Email content (body)"
+msgstr ""
+
+#: inc/class-admin-menu.php:211
+msgid "Email headers"
+msgstr ""
+
+#: modules/mail-settings/view.php:129
+msgid "Enable SMTP"
+msgstr ""
+
+#: modules/plugin-settings/view.php:69
+msgid "Enable statistics"
+msgstr ""
+
+#: modules/general/view.php:83 modules/mail-settings/view.php:111
+msgid "Enabled"
+msgstr ""
+
+#: modules/mail-settings/view.php:242
+msgid "Encryption"
+msgstr ""
+
+#: modules/plugin-settings/view.php:126
+msgid ""
+"Entries older than N days will be automatically deleted. 0 = no time limit."
+msgstr ""
+
+#: modules/statistik/functions.php:194
+msgid "Entry not found."
+msgstr ""
+
+#: inc/class-admin-menu.php:129
+msgid "Error loading details."
+msgstr ""
+
+#: modules/general/view.php:49
+msgid "Evaluation of email sending and delivery rates."
+msgstr ""
+
+#: inc/class-admin-menu.php:128 modules/statistik/view.php:57
+#: modules/statistik/view.php:106 modules/general/view.php:162
+msgid "Failed"
+msgstr ""
+
+#: modules/plugin-settings/view.php:183
+msgid "Here you can configure the roles for the plugin navigation elements."
+msgstr ""
+
+#: modules/statistik/view.php:33
+msgid ""
+"Here you can see detailed statistics and the complete email log of the "
+"current WordPress system."
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://bentostudio.de/"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://bentostudio.de/plugins/bentostudio-mail/"
+msgstr ""
+
+#: modules/plugin-settings/view.php:148
+msgid ""
+"If more entries exist, the oldest ones will be automatically removed. Leave "
+"empty for the default limit of 10,000 entries."
+msgstr ""
+
+#: modules/general/view.php:86
+msgid "Inactive"
+msgstr ""
+
+#: modules/statistik/functions.php:185
+msgid "Invalid ID."
+msgstr ""
+
+#: modules/mail-settings/view.php:151
+msgid "Last test: Failed"
+msgstr ""
+
+#: modules/mail-settings/view.php:149
+msgid "Last test: Successful"
+msgstr ""
+
+#: inc/class-admin-menu.php:194
+msgid "Loading details…"
+msgstr ""
+
+#: modules/mail-settings/config.php:19
+msgid "Mail Settings"
+msgstr ""
+
+#: modules/general/view.php:47
+msgid "Mail Statistics"
+msgstr ""
+
+#: modules/plugin-settings/view.php:189
+msgid "Main item Bentostudio Mail"
+msgstr ""
+
+#: modules/general/view.php:113
+msgid "Manage Settings"
+msgstr ""
+
+#: modules/plugin-settings/view.php:135
+msgid "Max. number of entries"
+msgstr ""
+
+#: modules/plugin-settings/view.php:113
+msgid "Max. storage duration"
+msgstr ""
+
+#. %s: module slug
+#: inc/class-module-loader.php:161
+#, php-format
+msgid ""
+"Module \"%s\" attempted to register after the loader was locked. Call "
+"register_module() inside a config.php only."
+msgstr ""
+
+#: modules/statistik/view.php:73 modules/general/view.php:133
+msgid ""
+"No emails logged yet. Once WordPress sends an email, it will automatically "
+"appear here."
+msgstr ""
+
+#: modules/statistik/functions.php:175
+#: modules/plugin-settings/functions.php:187
+msgid "No permission."
+msgstr ""
+
+#: modules/mail-settings/functions.php:226
+msgid "No SMTP host configured. Please save your settings first."
+msgstr ""
+
+#: modules/mail-settings/view.php:245
+msgid "None"
+msgstr ""
+
+#: modules/plugin-settings/view.php:100
+msgid "Not delivered (Failed)"
+msgstr ""
+
+#: modules/statistik/view.php:59
+msgid "Number of failed email transmissions."
+msgstr ""
+
+#: modules/statistik/view.php:136
+msgid "of"
+msgstr ""
+
+#: modules/plugin-settings/view.php:163
+msgid ""
+"Permanently deletes all stored email log entries. The settings will be "
+"preserved."
+msgstr ""
+
+#: modules/mail-settings/functions.php:366
+msgid "Please enter a valid recipient e-mail address before sending a test."
+msgstr ""
+
+#: inc/class-admin-menu.php:303 modules/general/view.php:103
+msgid "Plugin Setup"
+msgstr ""
+
+#: modules/plugin-settings/config.php:19
+msgid "Plugin-Einstellungen"
+msgstr ""
+
+#: modules/mail-settings/view.php:84
+msgid "Possible conflicts detected"
+msgstr ""
+
+#: modules/mail-settings/view.php:154
+msgid "Ready for testing"
+msgstr ""
+
+#: modules/plugin-settings/view.php:171
+msgid "Really delete all log entries? This action cannot be undone."
+msgstr ""
+
+#: modules/general/view.php:124
+msgid "Recent Activity (Summary)"
+msgstr ""
+
+#: modules/statistik/view.php:83 modules/general/view.php:140
+msgid "Recipient"
+msgstr ""
+
+#: modules/mail-settings/view.php:183
+msgid "Recipient address"
+msgstr ""
+
+#: modules/general/view.php:109
+msgid "Role access and statistics settings."
+msgstr ""
+
+#: inc/class-admin-menu.php:294
+msgid "Role assignment"
+msgstr ""
+
+#: modules/mail-settings/view.php:293
+msgid "Save settings"
+msgstr ""
+
+#: modules/general/view.php:105
+msgid "Security, role assignments, and statistics settings."
+msgstr ""
+
+#: modules/plugin-settings/view.php:104
+msgid "Select at least one type to get a meaningful log."
+msgstr ""
+
+#: modules/mail-settings/view.php:176
+msgid "Send a test email to your address to verify the configuration."
+msgstr ""
+
+#: modules/mail-settings/view.php:188
+msgid "Send test"
+msgstr ""
+
+#: modules/mail-settings/view.php:279
+msgid "Sender Email"
+msgstr ""
+
+#: modules/mail-settings/view.php:285
+msgid "Sender Name"
+msgstr ""
+
+#: modules/statistik/view.php:86 modules/general/view.php:143
+msgid "Sending Method"
+msgstr ""
+
+#: inc/class-admin-menu.php:127 modules/general/view.php:56
+msgid "Sent"
+msgstr ""
+
+#: modules/statistik/view.php:42
+msgid "Sent Emails"
+msgstr ""
+
+#: modules/general/view.php:84
+#, php-format
+msgid "Server: %s"
+msgstr ""
+
+#: modules/mail-settings/view.php:124 modules/mail-settings/view.php:130
+msgid "Settings"
+msgstr ""
+
+#: modules/statistik/view.php:52
+msgid "Share of successfully delivered emails."
+msgstr ""
+
+#: modules/mail-settings/view.php:254
+msgid "SMTP Authentication"
+msgstr ""
+
+#: modules/mail-settings/view.php:218
+msgid "SMTP Configuration"
+msgstr ""
+
+#: modules/general/view.php:77 modules/mail-settings/view.php:105
+msgid "SMTP Connection"
+msgstr ""
+
+#: modules/mail-settings/view.php:199
+msgid "SMTP Connection Test – Log"
+msgstr ""
+
+#: modules/mail-settings/view.php:142
+msgid "SMTP Diagnosis"
+msgstr ""
+
+#: modules/mail-settings/functions.php:185
+msgid "SMTP has been disabled."
+msgstr ""
+
+#: modules/mail-settings/functions.php:184
+msgid "SMTP has been enabled."
+msgstr ""
+
+#: modules/mail-settings/view.php:230
+msgid "SMTP Host"
+msgstr ""
+
+#: modules/mail-settings/view.php:271
+msgid "SMTP Password"
+msgstr ""
+
+#: modules/mail-settings/view.php:236
+msgid "SMTP Port"
+msgstr ""
+
+#: inc/class-admin-menu.php:266
+msgid "SMTP Settings"
+msgstr ""
+
+#: modules/mail-settings/functions.php:151
+msgid "SMTP settings saved successfully."
+msgstr ""
+
+#: modules/mail-settings/view.php:263
+msgid "SMTP Username"
+msgstr ""
+
+#. 1: SMTP host, 2: port number, 3: OS error string
+#: modules/mail-settings/functions.php:248
+#, php-format
+msgid ""
+"Socket connection failed.\n"
+"Host: %1$s\n"
+"Port: %2$d\n"
+"Error: %3$s"
+msgstr ""
+
+#: modules/statistik/view.php:85 modules/general/view.php:142
+msgid "Source"
+msgstr ""
+
+#: modules/mail-settings/view.php:247
+msgid "SSL"
+msgstr ""
+
+#: inc/class-admin-menu.php:238 modules/plugin-settings/view.php:60
+msgid "Statistics"
+msgstr ""
+
+#: inc/class-admin-menu.php:295
+msgid "Statistics settings"
+msgstr ""
+
+#: modules/statistik/config.php:19
+msgid "Statistik"
+msgstr ""
+
+#: modules/statistik/view.php:87 modules/general/view.php:144
+msgid "Status"
+msgstr ""
+
+#: modules/general/view.php:79
+msgid "Status of the SMTP relay for your website email sending."
+msgstr ""
+
+#: modules/plugin-settings/view.php:243
+msgid "Subitem Plugin Setup"
+msgstr ""
+
+#: modules/plugin-settings/view.php:225
+msgid "Subitem SMTP Settings"
+msgstr ""
+
+#: modules/plugin-settings/view.php:207
+msgid "Subitem Statistics"
+msgstr ""
+
+#: modules/statistik/view.php:84 modules/general/view.php:141
+msgid "Subject"
+msgstr ""
+
+#: modules/statistik/view.php:50 modules/general/view.php:60
+msgid "Success Rate"
+msgstr ""
+
+#: modules/statistik/view.php:104 modules/general/view.php:160
+msgid "Successful"
+msgstr ""
+
+#: modules/mail-settings/functions.php:397
+msgid ""
+"Test e-mail could not be sent. Please verify your SMTP credentials and "
+"connection."
+msgstr ""
+
+#. %s: recipient e-mail address
+#: modules/mail-settings/functions.php:390
+#, php-format
+msgid "Test e-mail sent successfully to %s."
+msgstr ""
+
+#: modules/mail-settings/view.php:174
+msgid "Test Email"
+msgstr ""
+
+#: modules/mail-settings/view.php:87
+msgid ""
+"The following active SMTP plugins may interfere with Bentostudio Mail email "
+"sending. Deactivate these plugins to avoid conflicts:"
+msgstr ""
+
+#. %s: site URL
+#: modules/mail-settings/functions.php:376
+#, php-format
+msgid ""
+"This is an automated test e-mail dispatched by Bentostudio Mail.\n"
+"\n"
+"Site: %s\n"
+"\n"
+"If you received this message, your SMTP configuration is working correctly."
+msgstr ""
+
+#: modules/statistik/view.php:82 modules/general/view.php:139
+msgid "Timestamp"
+msgstr ""
+
+#: modules/mail-settings/view.php:246
+msgid "TLS"
+msgstr ""
+
+#: modules/statistik/view.php:44
+msgid "Total number of emails sent through the system."
+msgstr ""
+
+#: modules/plugin-settings/view.php:80 modules/plugin-settings/view.php:85
+msgid "Types to store"
+msgstr ""
+
+#: modules/general/view.php:172
+msgid "View complete email log &rarr;"
+msgstr ""
+
+#: modules/general/view.php:65
+msgid "View Statistics"
+msgstr ""
+
+#: modules/general/view.php:30
+msgid ""
+"Welcome to the Bentostudio Mail dashboard. Here you will find an overview of "
+"all features, the current status of the SMTP connection, and a summary of "
+"email statistics."
+msgstr ""
+
+#: modules/plugin-settings/view.php:72
+msgid ""
+"When disabled, no emails will be stored in the log anymore (existing entries "
+"will be preserved)."
+msgstr ""
+
+#. Author of the plugin
+msgid "Bento Studio"
+msgstr ""
+
+#. Name of the plugin
+msgid "Bentostudio Mail"
+msgstr ""
+
+#: inc/class-admin-menu.php:144
+msgid "Bentostudio Mail Overview"
+msgstr ""
+
+#: modules/mail-settings/functions.php:373
+msgid "Bentostudio Mail Test Success"
+msgstr ""
+
+#: modules/mail-settings/functions.php:124
+#: modules/mail-settings/functions.php:173
+#: modules/mail-settings/functions.php:214
+#: modules/mail-settings/functions.php:358
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: modules/general/config.php:19
+msgid "Überblick"
+msgstr ""
