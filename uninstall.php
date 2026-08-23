@@ -7,7 +7,7 @@
  * Removes all plugin data: the custom DB table and all wp_options rows.
  *
  * @package BentostudioMail
- * @since   1.0.18
+ * @since   2.0.2
  */
 
 // Bail if not called by WordPress uninstall mechanism.

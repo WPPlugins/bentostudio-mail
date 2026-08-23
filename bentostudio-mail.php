@@ -4,7 +4,7 @@
  * Plugin Name:       Bentostudio Mail
  * Plugin URI:        https://www.bentostudio.de/plugins/bentostudio-mail/
  * Description:       A modular WordPress mail management plugin with SMTP diagnostics, mail logging, and statistics.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Tested up to: 	  7.1
  * Requires at least: 6.2
  * Requires PHP:      8.0
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Plugin Constants
 // -------------------------------------------------------------------------
 
-define( 'BENTOSTUDIOMAIL_VERSION',     '1.0.18' );
+define( 'BENTOSTUDIOMAIL_VERSION',     '2.0.2' );
 define( 'BENTOSTUDIOMAIL_PLUGIN_FILE', __FILE__ );
 define( 'BENTOSTUDIOMAIL_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'BENTOSTUDIOMAIL_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );

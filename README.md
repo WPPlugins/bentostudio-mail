@@ -1,8 +1,8 @@
 # Bentostudio Mail
 
-**Version:** 1.0.18
+**Version:** 2.0.2
 **Requires WordPress:** 6.2
-**Tested up to:** 7.0
+**Tested up to:** 7.1
 **Requires PHP:** 8.0
 **License:** [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
 **Author:** [Bento Studio](https://www.bentostudio.de/)
@@ -177,7 +177,7 @@ The mail log detail modal fetches data via `wp_ajax_bentostudiomail_get_mail_det
 
 ## Changelog
 
-### 1.0.18
+### 2.0.2
 - Initial public release.
 - Modular architecture with four built-in modules: Overview, Statistics, SMTP Settings, Plugin Setup.
 - Role-based capability system with per-module granularity.

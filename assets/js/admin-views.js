@@ -207,16 +207,25 @@ document.addEventListener("DOMContentLoaded", function() {
             if (!data.body) {
                 iframe.setAttribute('srcdoc', bodyContent);
             } else {
-                // Wrap content with base font style if not already styled
-                var hasFontStyle = /font-family\s*:\s*sans-serif/i.test(data.body) || 
-                                   /font-family\s*:\s*["']?sans-serif["']?/i.test(data.body);
-                
-                if (!hasFontStyle) {
-                    // Inject base style to force sans-serif
-                    var wrapped = '<!DOCTYPE html><html><head><style>body{font-family:sans-serif,sans-serif !important;}</style></head><body>' + data.body + '</body></html>';
+                var isHtml = /<[a-z/][^>]*>/i.test(data.body);
+                if (!isHtml) {
+                    // Plain Text
+                    var wrapped = '<!DOCTYPE html><html><head><style>' +
+                                  'body { font-family: sans-serif, sans-serif !important; white-space: pre-wrap !important; word-break: break-word !important; padding: 16px; margin: 0; }' +
+                                  '</style></head><body>' + escHtml(data.body) + '</body></html>';
                     iframe.setAttribute('srcdoc', wrapped);
                 } else {
-                    iframe.setAttribute('srcdoc', data.body);
+                    // HTML-Mail
+                    var hasFontStyle = /font-family\s*:\s*sans-serif/i.test(data.body) || 
+                                       /font-family\s*:\s*["']?sans-serif["']?/i.test(data.body);
+                    
+                    if (!hasFontStyle) {
+                        // Basic-Stil
+                        var wrapped = '<!DOCTYPE html><html><head><style>body{font-family:sans-serif,sans-serif !important;}</style></head><body>' + data.body + '</body></html>';
+                        iframe.setAttribute('srcdoc', wrapped);
+                    } else {
+                        iframe.setAttribute('srcdoc', data.body);
+                    }
                 }
             }
 

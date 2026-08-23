@@ -54,6 +54,24 @@ function bentostudiomail_render_module_general() {
 		$types_text    = ! empty( $display_types ) ? implode( ', ', array_values( $display_types ) ) : '';
 
 		$success_color = $success_rate >= 90.0 ? 'success' : 'warning';
+
+		$max_days        = (int) get_option( 'bentostudiomail_statistik_max_days', 0 );
+		$max_entries     = (int) get_option( 'bentostudiomail_statistik_max_entries', 0 );
+		$effective_limit = $max_entries > 0 ? $max_entries : 10000;
+
+		if ( $max_days > 0 ) {
+			$storage_limit_text = sprintf(
+				esc_html__( 'Limit: %1$d days or %2$s entries', 'bentostudio-mail' ),
+				$max_days,
+				number_format_i18n( $effective_limit )
+			);
+		} else {
+			$storage_limit_text = sprintf(
+				esc_html__( 'Limit: %s entries', 'bentostudio-mail' ),
+				number_format_i18n( $effective_limit )
+			);
+		}
+
 	}
 	?>
 
@@ -80,6 +98,9 @@ function bentostudiomail_render_module_general() {
 								<?php
 								echo esc_html__( 'Types to store', 'bentostudio-mail' ) . ' ' . esc_html( $types_text );
 								?>
+							</span>
+							<span style="display: block; margin-top: 4px; font-size: 13px; color: var(--wp-text-secondary);">
+								<?php echo esc_html( $storage_limit_text ); ?>
 							</span>
 						<?php else : ?>
 							<span class="md-status inactive"><?php esc_html_e( 'Disabled', 'bentostudio-mail' ); ?></span>
