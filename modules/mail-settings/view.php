@@ -220,12 +220,15 @@ function bentostudiomail_render_module_mailsettings() {
 		</div>
 	<?php endif; ?>
 
-	<div class="md-header" id="bentostudiomail-smtp-config">
-		<h2><?php esc_html_e( 'SMTP Configuration', 'bentostudio-mail' ); ?></h2>
-	</div>
+	<div class="md-grid" style="grid-template-columns: 1fr 1fr; align-items: start;">
 
-	<div class="bentostudiomail-module-panel">
-		<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
+		<div>
+			<div class="md-header" id="bentostudiomail-smtp-config">
+				<h2><?php esc_html_e( 'SMTP Configuration', 'bentostudio-mail' ); ?></h2>
+			</div>
+
+			<div class="bentostudiomail-module-panel">
+				<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
 			<?php settings_fields( 'bentostudiomail_smtp_settings' ); ?>
 
 			<table class="form-table" role="presentation">
@@ -287,6 +290,157 @@ function bentostudiomail_render_module_mailsettings() {
 				<button type="submit" class="button button-primary"><?php esc_html_e( 'Save settings', 'bentostudio-mail' ); ?></button>
 			</p>
 		</form>
-	</div><!-- .bentostudiomail-module-panel -->
+			</div><!-- .bentostudiomail-module-panel -->
+		</div><!-- SMTP Configuration column -->
+
+		<div>
+			<div class="md-header">
+				<h2>
+					<span class="dashicons dashicons-admin-site-alt3"></span>
+					<?php esc_html_e( 'Current WordPress Settings', 'bentostudio-mail' ); ?>
+				</h2>
+			</div>
+
+			<div class="bentostudiomail-module-panel">
+			<?php
+			$detector_result = Mail_Detector::detect();
+
+			// Determine display case.
+			// Case 1: own SMTP active and detected settings match own settings.
+			// Case 2: own SMTP active but detected settings differ.
+			// Case 3: own SMTP not active.
+			$detected_host = isset( $detector_result['details']['host'] ) ? $detector_result['details']['host'] : '';
+			$detected_port = isset( $detector_result['details']['port'] ) ? (int) $detector_result['details']['port'] : 0;
+
+			$settings_match = $smtp_enabled
+				&& 'smtp' === $detector_result['method']
+				&& $detected_host === $smtp_host
+				&& $detected_port === $smtp_port;
+
+			if ( $smtp_enabled && $settings_match ) :
+			?>
+				<!-- Case 1: own SMTP active, settings match -->
+				<div class="notice notice-success inline">
+					<p><?php esc_html_e( 'Current mail settings detected and active.', 'bentostudio-mail' ); ?></p>
+				</div>
+
+			<?php elseif ( $smtp_enabled && ! $settings_match ) : ?>
+				<!-- Case 2: own SMTP active, but detected settings differ -->
+				<div class="notice notice-warning inline" style="border-left-color: #d97706;">
+					<p><?php esc_html_e( 'Current Mailsettings different.', 'bentostudio-mail' ); ?></p>
+				</div>
+
+				<?php if ( ! empty( $detector_result['details'] ) ) : ?>
+					<table class="form-table" role="presentation">
+						<?php foreach ( $detector_result['details'] as $key => $value ) : ?>
+							<tr>
+								<th scope="row">
+									<?php
+									switch ( $key ) {
+										case 'host':
+											$label = __( 'SMTP Host', 'bentostudio-mail' );
+											break;
+										case 'port':
+											$label = __( 'SMTP Port', 'bentostudio-mail' );
+											break;
+										case 'smtp_secure':
+											$label = __( 'Encryption', 'bentostudio-mail' );
+											break;
+										case 'smtp_auth':
+											$label = __( 'SMTP Authentication', 'bentostudio-mail' );
+											break;
+										case 'username':
+											$label = __( 'SMTP Username', 'bentostudio-mail' );
+											break;
+										case 'sendmail_path':
+											$label = __( 'Sendmail Path', 'bentostudio-mail' );
+											break;
+										default:
+											$label = ucfirst( str_replace( '_', ' ', $key ) );
+											break;
+									}
+									echo esc_html( $label );
+									?>
+								</th>
+								<td>
+									<?php
+									if ( 'smtp_auth' === $key ) {
+										echo $value ? esc_html__( 'Enabled', 'bentostudio-mail' ) : esc_html__( 'Disabled', 'bentostudio-mail' );
+									} elseif ( 'smtp_secure' === $key && 'none' === $value ) {
+										echo esc_html__( 'None', 'bentostudio-mail' );
+									} else {
+										echo esc_html( $value );
+									}
+									?>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</table>
+				<?php endif; ?>
+
+			<?php else : ?>
+				<!-- Case 3: own SMTP not active – show detected settings as-is -->
+				<div class="notice inline" style="border-left-color: #b0b0b0 !important; background-color: #f5f5f5 !important;">
+					<p><?php echo esc_html( $detector_result['message'] ); ?></p>
+				</div>
+
+				<?php if ( ! empty( $detector_result['details'] ) ) : ?>
+					<table class="form-table" role="presentation">
+						<?php foreach ( $detector_result['details'] as $key => $value ) : ?>
+							<tr>
+								<th scope="row">
+									<?php
+									switch ( $key ) {
+										case 'host':
+											$label = __( 'SMTP Host', 'bentostudio-mail' );
+											break;
+										case 'port':
+											$label = __( 'SMTP Port', 'bentostudio-mail' );
+											break;
+										case 'smtp_secure':
+											$label = __( 'Encryption', 'bentostudio-mail' );
+											break;
+										case 'smtp_auth':
+											$label = __( 'SMTP Authentication', 'bentostudio-mail' );
+											break;
+										case 'username':
+											$label = __( 'SMTP Username', 'bentostudio-mail' );
+											break;
+										case 'sendmail_path':
+											$label = __( 'Sendmail Path', 'bentostudio-mail' );
+											break;
+										default:
+											$label = ucfirst( str_replace( '_', ' ', $key ) );
+											break;
+									}
+									echo esc_html( $label );
+									?>
+								</th>
+								<td>
+									<?php
+									if ( 'smtp_auth' === $key ) {
+										echo $value ? esc_html__( 'Enabled', 'bentostudio-mail' ) : esc_html__( 'Disabled', 'bentostudio-mail' );
+									} elseif ( 'smtp_secure' === $key && 'none' === $value ) {
+										echo esc_html__( 'None', 'bentostudio-mail' );
+									} else {
+										echo esc_html( $value );
+									}
+									?>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</table>
+				<?php else : ?>
+					<p>
+						<?php esc_html_e( 'No additional configuration details available.', 'bentostudio-mail' ); ?>
+					</p>
+				<?php endif; ?>
+
+			<?php endif; ?>
+
+			</div>
+		</div><!-- Current WordPress Settings column -->
+
+	</div><!-- .md-grid -->
 	<?php
 }

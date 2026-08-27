@@ -306,8 +306,8 @@ class BentostudioMail_Admin_Menu {
 		$module = BentostudioMail_Module_Loader::get_module( 'plugin-settings' );
 
 		$tabs = [
-			'roles'               => __( 'Role assignment', 'bentostudio-mail' ),
 			'statistik-settings'  => __( 'Statistics settings', 'bentostudio-mail' ),
+			'roles'               => __( 'Role assignment', 'bentostudio-mail' ),
 		];
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reines Auslesen des Tabs für die UI-Anzeige, keine datenverändernde Aktion.

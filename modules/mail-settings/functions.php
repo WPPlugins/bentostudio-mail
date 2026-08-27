@@ -548,3 +548,128 @@ function bentostudiomail_mail_settings_page_url(): string {
 		admin_url( 'admin.php' )
 	);
 }
+
+// -------------------------------------------------------------------------
+// Mail Detector – Detect active WordPress mail method
+// -------------------------------------------------------------------------
+
+/**
+ * Class Mail_Detector
+ *
+ * Detects the currently active mail method by directly instantiating PHPMailer
+ * and firing the phpmailer_init action – without sending any actual email.
+ *
+ * WHY NOT wp_mail() + pre_wp_mail:
+ *   pre_wp_mail short-circuits wp_mail() BEFORE phpmailer_init fires, so the
+ *   PHPMailer object is never configured. Direct instantiation avoids this.
+ *
+ * No caching – runs fresh on every call. The admin settings page is rarely
+ * loaded, and PHPMailer instantiation without a network connection is cheap.
+ *
+ * @package BentostudioMail\Modules\MailSettings
+ * @since   2.0.0
+ */
+final class Mail_Detector {
+
+	/**
+	 * Detect the active WordPress mail method.
+	 *
+	 * Instantiates PHPMailer directly and fires do_action_ref_array('phpmailer_init')
+	 * so that every registered hook (own plugin + third-party SMTP plugins) can
+	 * configure the object. Reads Mailer, Host, Port, etc. afterwards.
+	 * Runs fresh on every call; no caching.
+	 *
+	 * @return array {
+	 *     @type string $method   'smtp' | 'sendmail' | 'qmail' | 'mail' | 'unknown'.
+	 *     @type string $status   'success'.
+	 *     @type string $message  Human-readable summary.
+	 *     @type array  $details  Method-specific key/value pairs.
+	 * }
+	 */
+	public static function detect(): array {
+		if ( ! class_exists( PHPMailer\PHPMailer\PHPMailer::class ) ) {
+			require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
+			require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
+			require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
+		}
+
+		$phpmailer = new PHPMailer\PHPMailer\PHPMailer( true );
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		do_action_ref_array( 'phpmailer_init', [ &$phpmailer ] );
+
+		$method  = $phpmailer->Mailer;
+		$details = [];
+
+		switch ( $method ) {
+			case 'smtp':
+				$details = [
+					'host'        => $phpmailer->Host ?: '',
+					'port'        => (int) $phpmailer->Port,
+					'smtp_secure' => $phpmailer->SMTPSecure ?: 'none',
+					'smtp_auth'   => (int) $phpmailer->SMTPAuth,
+					'username'    => $phpmailer->Username ?: '',
+				];
+				break;
+
+			case 'sendmail':
+				$details = [
+					'sendmail_path' => $phpmailer->Sendmail ?: '/usr/sbin/sendmail',
+				];
+				break;
+
+			case 'qmail':
+			case 'mail':
+				// No additional configuration to capture.
+				$details = [];
+				break;
+
+			default:
+				$details = [
+					'mailer' => $method,
+				];
+				break;
+		}
+
+		return [
+			'method'  => $method,
+			'status'  => 'success',
+			'message' => self::build_status_message( $method, $details ),
+			'details' => $details,
+		];
+	}
+
+	/**
+	 * Build a human-readable status message based on detected method.
+	 *
+	 * @param string $method  Detected mailer method.
+	 * @param array  $details Method-specific details.
+	 * @return string
+	 */
+	private static function build_status_message( string $method, array $details ): string {
+		switch ( $method ) {
+			case 'smtp':
+				return __( 'Other mail settings detected.', 'bentostudio-mail' );
+
+			case 'sendmail':
+				return sprintf(
+					/* translators: %s: sendmail path */
+					__( 'Sendmail detected. Path: %s', 'bentostudio-mail' ),
+					$details['sendmail_path']
+				);
+
+			case 'qmail':
+				return __( 'Qmail detected.', 'bentostudio-mail' );
+
+			case 'mail':
+				return __( 'PHP mail() detected.', 'bentostudio-mail' );
+
+			default:
+				return sprintf(
+					/* translators: %s: unknown mailer method name */
+					__( 'Unknown mailer method: %s', 'bentostudio-mail' ),
+					$method
+				);
+		}
+	}
+}

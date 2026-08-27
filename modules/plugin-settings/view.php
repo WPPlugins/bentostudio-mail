@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function bentostudiomail_render_module_pluginsettings() {
 
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reines Auslesen des Tabs für die UI-Navigation, keine datenverändernde Aktion oder Formularverarbeitung.
-	$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'roles';
+	$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'statistik-settings';
 
 	// Get available roles and exclude Administrator.
 	$all_roles = wp_roles()->get_names();
@@ -130,14 +130,15 @@ function bentostudiomail_render_module_pluginsettings() {
 							type="number"
 							name="bentostudiomail_statistik_max_days"
 							id="bentostudiomail_statistik_max_days"
-							value="<?php echo esc_attr( (string) $max_days ); ?>"
-							min="0"
+							value="<?php echo esc_attr( $max_days > 0 ? (string) $max_days : '' ); ?>"
+							min="1"
 							step="1"
+							placeholder="14"
 							style="width:100px"
 						>
 						<?php esc_html_e( 'days', 'bentostudio-mail' ); ?>
 						<p class="description">
-							<?php esc_html_e( 'Entries older than N days will be automatically deleted. 0 = no time limit.', 'bentostudio-mail' ); ?>
+							<?php esc_html_e( 'Entries older than N days will be automatically deleted. Leave empty for the default limit of 14 days.', 'bentostudio-mail' ); ?>
 						</p>
 					</td>
 				</tr>

@@ -35,6 +35,21 @@ function bentostudiomail_statistik_maybe_install_db(): void {
 	BentostudioMail_Log_DB::maybe_create_table();
 }
 
+add_action( 'plugins_loaded', 'bentostudiomail_statistik_enforce_limits', 25 );
+
+/**
+ * Prune log entries that exceed the configured max-days limit.
+ *
+ * Runs once per page load (after the table is guaranteed to exist) so that
+ * existing entries are cleaned up immediately when the setting is changed,
+ * without waiting for a new mail to be sent.
+ *
+ * @return void
+ */
+function bentostudiomail_statistik_enforce_limits(): void {
+	BentostudioMail_Log_DB::enforce_limits();
+}
+
 // -------------------------------------------------------------------------
 // Mail Logging Hooks
 // -------------------------------------------------------------------------

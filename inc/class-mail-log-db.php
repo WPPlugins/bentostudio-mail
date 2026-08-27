@@ -129,6 +129,9 @@ final class BentostudioMail_Log_DB {
 
 		$table = self::get_table_name();
 
+		// ── Pre-insert: prune time-expired entries first ───────────────────────
+		self::enforce_limits();
+
 		// ── Pre-insert: enforce entry-count cap ───────────────────────────────
 		$max_entries = (int) get_option( 'bentostudiomail_statistik_max_entries', 0 );
 		if ( $max_entries <= 0 ) {
@@ -299,7 +302,7 @@ final class BentostudioMail_Log_DB {
 		$max_days = (int) get_option( 'bentostudiomail_statistik_max_days', 0 );
 
 		if ( $max_days <= 0 ) {
-			return;
+			$max_days = 14; // hard default when option is empty or zero
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
