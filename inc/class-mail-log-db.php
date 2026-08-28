@@ -25,7 +25,7 @@ final class BentostudioMail_Log_DB {
 	 * Schema version stored in wp_options.
 	 * Bump this constant whenever the table structure changes.
 	 */
-	const TABLE_VERSION = '2';
+	const TABLE_VERSION = '3';
 
 	/**
 	 * wp_options key used to persist the installed schema version.
@@ -43,7 +43,7 @@ final class BentostudioMail_Log_DB {
 	 */
 	public static function get_table_name(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'bentostudiomail_mail_log';
+		return $wpdb->base_prefix . 'bentostudiomail_mail_log';
 	}
 
 	// -------------------------------------------------------------------------
@@ -58,7 +58,8 @@ final class BentostudioMail_Log_DB {
 	 * @return void
 	 */
 	public static function maybe_create_table(): void {
-		if ( (string) get_option( self::OPTION_KEY ) === self::TABLE_VERSION ) {
+		$stored_version = is_multisite() ? get_site_option( self::OPTION_KEY ) : get_option( self::OPTION_KEY );
+		if ( (string) $stored_version === self::TABLE_VERSION ) {
 			return;
 		}
 		self::create_table();
@@ -80,6 +81,7 @@ final class BentostudioMail_Log_DB {
 		// Two spaces before PRIMARY KEY are required by dbDelta.
 		$sql = "CREATE TABLE {$table} (
 			id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+			blog_id BIGINT(20) UNSIGNED NOT NULL DEFAULT 1,
 			sent_at DATETIME NOT NULL,
 			recipient TEXT NOT NULL,
 			subject VARCHAR(255) NOT NULL DEFAULT '',
@@ -90,14 +92,18 @@ final class BentostudioMail_Log_DB {
 			error_message TEXT NOT NULL,
 			source_label VARCHAR(100) NOT NULL DEFAULT 'unknown',
 			PRIMARY KEY  (id),
-			KEY idx_sent_at (sent_at),
-			KEY idx_status (status)
+			KEY idx_blog_sent_at (blog_id, sent_at),
+			KEY idx_blog_status (blog_id, status)
 		) {$charset_collate};";
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( $sql );
 
-		update_option( self::OPTION_KEY, self::TABLE_VERSION );
+		if ( is_multisite() ) {
+			update_site_option( self::OPTION_KEY, self::TABLE_VERSION );
+		} else {
+			update_option( self::OPTION_KEY, self::TABLE_VERSION );
+		}
 	}
 
 	// -------------------------------------------------------------------------
@@ -127,10 +133,8 @@ final class BentostudioMail_Log_DB {
 	public static function insert( array $data ): int|false {
 		global $wpdb;
 
-		$table = self::get_table_name();
-
-		// ── Pre-insert: prune time-expired entries first ───────────────────────
-		self::enforce_limits();
+		$table   = self::get_table_name();
+		$blog_id = is_multisite() ? get_current_blog_id() : 1;
 
 		// ── Pre-insert: enforce entry-count cap ───────────────────────────────
 		$max_entries = (int) get_option( 'bentostudiomail_statistik_max_entries', 0 );
@@ -139,11 +143,11 @@ final class BentostudioMail_Log_DB {
 		}
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i", $table ) );
+		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE blog_id = %d", $table, $blog_id ) );
 
 		if ( $total >= $max_entries ) {
 			// Delete one oldest row to make room for the new entry.
-			$wpdb->query( $wpdb->prepare( "DELETE FROM %i ORDER BY sent_at ASC, id ASC LIMIT 1", $table ) );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE blog_id = %d ORDER BY sent_at ASC, id ASC LIMIT 1", $table, $blog_id ) );
 		}
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
@@ -152,6 +156,7 @@ final class BentostudioMail_Log_DB {
 		$result = $wpdb->insert(
 			$table,
 			[
+				'blog_id'        => $blog_id,
 				'sent_at'        => current_time( 'mysql' ),
 				'recipient'      => $data['recipient']      ?? '',
 				'subject'        => $data['subject']        ?? '',
@@ -162,7 +167,7 @@ final class BentostudioMail_Log_DB {
 				'error_message'  => $data['error_message']  ?? '',
 				'source_label'   => $data['source_label']   ?? 'unknown',
 			],
-			[ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
+			[ '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
 		);
 
 		return false === $result ? false : (int) $wpdb->insert_id;
@@ -185,24 +190,27 @@ final class BentostudioMail_Log_DB {
 	public static function get_logs( int $page = 1, int $per_page = 25 ): array {
 		global $wpdb;
 
-		$table  = self::get_table_name();
-		$page   = max( 1, $page );
-		$offset = ( $page - 1 ) * $per_page;
+		$table   = self::get_table_name();
+		$blog_id = is_multisite() ? get_current_blog_id() : 1;
+		$page    = max( 1, $page );
+		$offset  = ( $page - 1 ) * $per_page;
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$items = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT id, sent_at, recipient, subject, sending_method, status, source_label
 				 FROM %i
+				 WHERE blog_id = %d
 				 ORDER BY sent_at DESC
 				 LIMIT %d OFFSET %d",
 				$table,
+				$blog_id,
 				$per_page,
 				$offset
 			)
 		);
 
-		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i", $table ) );
+		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE blog_id = %d", $table, $blog_id ) );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		return [
@@ -223,11 +231,12 @@ final class BentostudioMail_Log_DB {
 	public static function get_single( int $id ): ?object {
 		global $wpdb;
 
-		$table = self::get_table_name();
+		$table   = self::get_table_name();
+		$blog_id = is_multisite() ? get_current_blog_id() : 1;
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$row = $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM %i WHERE id = %d LIMIT 1", $table, $id )
+			$wpdb->prepare( "SELECT * FROM %i WHERE id = %d AND blog_id = %d LIMIT 1", $table, $id, $blog_id )
 		);
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
@@ -246,11 +255,12 @@ final class BentostudioMail_Log_DB {
 	public static function get_stats(): array {
 		global $wpdb;
 
-		$table = self::get_table_name();
+		$table   = self::get_table_name();
+		$blog_id = is_multisite() ? get_current_blog_id() : 1;
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$total  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i", $table ) );
-		$failed = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status = 'failed'", $table ) );
+		$total  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE blog_id = %d", $table, $blog_id ) );
+		$failed = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE blog_id = %d AND status = 'failed'", $table, $blog_id ) );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		$success = $total - $failed;
@@ -278,10 +288,11 @@ final class BentostudioMail_Log_DB {
 	public static function delete_all(): int {
 		global $wpdb;
 
-		$table = self::get_table_name();
+		$table   = self::get_table_name();
+		$blog_id = is_multisite() ? get_current_blog_id() : 1;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$result = $wpdb->query( $wpdb->prepare( "TRUNCATE TABLE %i", $table ) );
+		$result = $wpdb->delete( $table, [ 'blog_id' => $blog_id ], [ '%d' ] );
 
 		return false === $result ? 0 : (int) $result;
 	}
@@ -289,8 +300,8 @@ final class BentostudioMail_Log_DB {
 	/**
 	 * Prune log entries older than the configured max-days limit.
 	 *
-	 * Reads bentostudiomail_statistik_max_days from wp_options (0 = disabled).
-	 * Called by delete_all() and can be invoked manually; no cron involved.
+	 * Reads bentostudiomail_statistik_max_days from wp_options (0 = fallback default of 14 days).
+	 * Called daily via WP-Cron, on settings change, or manually.
 	 * The entry-count cap is enforced synchronously inside insert().
 	 *
 	 * @return void
@@ -300,6 +311,7 @@ final class BentostudioMail_Log_DB {
 
 		$table    = self::get_table_name();
 		$max_days = (int) get_option( 'bentostudiomail_statistik_max_days', 0 );
+		$blog_id  = is_multisite() ? get_current_blog_id() : 1;
 
 		if ( $max_days <= 0 ) {
 			$max_days = 14; // hard default when option is empty or zero
@@ -308,8 +320,9 @@ final class BentostudioMail_Log_DB {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM %i WHERE sent_at < DATE_SUB(NOW(), INTERVAL %d DAY)",
+				"DELETE FROM %i WHERE blog_id = %d AND sent_at < DATE_SUB(NOW(), INTERVAL %d DAY)",
 				$table,
+				$blog_id,
 				$max_days
 			)
 		);

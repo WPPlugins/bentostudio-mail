@@ -61,7 +61,7 @@ function bentostudiomail_render_module_general() {
 		$effective_limit = $max_entries > 0 ? $max_entries : 10000;
 
 		$storage_limit_text = sprintf(
-			// translators: 1: Number of days, 2: Number of entries
+			// translators: 1: Number of days, 2: Number of entries	
 			esc_html__( 'Limit: %1$d days or %2$s entries', 'bentostudio-mail' ),
 			$effective_days,
 			number_format_i18n( $effective_limit )

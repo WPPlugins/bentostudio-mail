@@ -35,14 +35,22 @@ function bentostudiomail_statistik_maybe_install_db(): void {
 	BentostudioMail_Log_DB::maybe_create_table();
 }
 
-add_action( 'plugins_loaded', 'bentostudiomail_statistik_enforce_limits', 25 );
+// -------------------------------------------------------------------------
+// Cron & Retention Limits
+// -------------------------------------------------------------------------
+
+add_action( 'bentostudiomail_statistik_daily_cleanup', 'bentostudiomail_statistik_enforce_limits' );
+add_action( 'update_option_bentostudiomail_statistik_max_days', 'bentostudiomail_statistik_enforce_limits' );
+add_action( 'add_option_bentostudiomail_statistik_max_days', 'bentostudiomail_statistik_enforce_limits' );
+
+if ( ! wp_next_scheduled( 'bentostudiomail_statistik_daily_cleanup' ) ) {
+	wp_schedule_event( time(), 'daily', 'bentostudiomail_statistik_daily_cleanup' );
+}
 
 /**
  * Prune log entries that exceed the configured max-days limit.
  *
- * Runs once per page load (after the table is guaranteed to exist) so that
- * existing entries are cleaned up immediately when the setting is changed,
- * without waiting for a new mail to be sent.
+ * Executed daily via WP-Cron and immediately when the max_days setting is updated.
  *
  * @return void
  */

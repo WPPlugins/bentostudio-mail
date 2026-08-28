@@ -4,7 +4,7 @@
  * Plugin Name:       Bentostudio Mail
  * Plugin URI:        https://www.bentostudio.de/plugins/bentostudio-mail/
  * Description:       A modular WordPress mail management plugin with SMTP diagnostics, mail logging, and statistics.
- * Version:           2.0.3
+ * Version:           2.0.4
  * Tested up to: 	  7.1
  * Requires at least: 6.2
  * Requires PHP:      8.0
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Plugin Constants
 // -------------------------------------------------------------------------
 
-define( 'BENTOSTUDIOMAIL_VERSION',     '2.0.3' );
+define( 'BENTOSTUDIOMAIL_VERSION',     '2.0.4' );
 define( 'BENTOSTUDIOMAIL_PLUGIN_FILE', __FILE__ );
 define( 'BENTOSTUDIOMAIL_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'BENTOSTUDIOMAIL_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
@@ -50,6 +50,17 @@ register_activation_hook(
 	BENTOSTUDIOMAIL_PLUGIN_FILE,
 	static function (): void {
 		BentostudioMail_Log_DB::create_table();
+	}
+);
+
+// -------------------------------------------------------------------------
+// Deactivation Hook – clean up scheduled cron jobs
+// -------------------------------------------------------------------------
+
+register_deactivation_hook(
+	BENTOSTUDIOMAIL_PLUGIN_FILE,
+	static function (): void {
+		wp_clear_scheduled_hook( 'bentostudiomail_statistik_daily_cleanup' );
 	}
 );
 

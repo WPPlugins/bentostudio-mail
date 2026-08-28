@@ -1,6 +1,6 @@
 # Bentostudio Mail
 
-**Version:** 2.0.3
+**Version:** 2.0.4
 **Requires WordPress:** 6.2
 **Tested up to:** 7.1
 **Requires PHP:** 8.0
@@ -177,8 +177,12 @@ The mail log detail modal fetches data via `wp_ajax_bentostudiomail_get_mail_det
 
 ## Changelog
 
+### 2.0.4
+- **Performance:** Changed age-based log retention to run efficiently via a daily WP-Cron job instead of on every page load. The cleanup is also triggered instantly when the settings limit changes.
+- **Fix:** Improved Multisite compatibility for the mail log database table and limit enforcement.
+
 ### 2.0.3
-- **Fix:** Age-based log retention ("Max. storage duration") now correctly removes entries older than the configured number of days. `enforce_limits()` was previously never invoked, causing old entries to persist indefinitely regardless of the setting. The method is now called on every write and on every page load via `plugins_loaded`.
+- **Fix:** Age-based log retention ("Max. storage duration") now correctly removes entries older than the configured number of days. `enforce_limits()` was previously never invoked, causing old entries to persist indefinitely regardless of the setting. The method is now run daily via WP-Cron and immediately when the settings limit changes.
 - **New:** The SMTP Settings page now shows the currently active WordPress mail sending method (SMTP, PHP mail, Sendmail, etc.) with its full configuration details, detected live by inspecting the `phpmailer_init` hook.
 - **Change:** "Max. storage duration" now defaults to **14 days** when left empty — identical to how "Max. number of entries" falls back to 10,000. Saving `0` or an empty value applies the 14-day default; the field shows `placeholder="14"` accordingly.
 
