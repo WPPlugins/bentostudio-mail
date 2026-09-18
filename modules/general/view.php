@@ -13,30 +13,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Renders the general dashboard module.
+ * Renders the general dashboard module overview page.
  *
- * Note: this function only PREPARES data. All output happens via
- * echo/esc_*() calls in the markup below, so escaping happens at the
- * point of output (WordPress review standard) instead of being bundled
- * into a single string that gets echoed unescaped at the end.
+ * @since 1.0.0
+ *
+ * @return void
  */
 function bentostudiomail_render_module_general() {
 
-	// Check permissions (admins see everything; other roles based on specific capabilities).
+	// Verify user permissions (administrators retain full access).
 	$is_admin           = current_user_can( 'manage_options' );
 	$can_view_statistik = $is_admin || current_user_can( 'bentostudiomail_access_statistik' );
 	$can_view_smtp      = $is_admin || current_user_can( 'bentostudiomail_access_smtp' );
 	$can_view_settings  = $is_admin || current_user_can( 'bentostudiomail_access_settings' );
 
+	// Retrieve stored SMTP status.
 	$smtp_enabled = (bool) get_option( 'bentostudiomail_smtp_enabled', false );
 	$smtp_host    = (string) get_option( 'bentostudiomail_smtp_host', '' );
 
-	// Build card URLs.
+	// Build destination URLs for dashboard cards.
 	$url_statistik = admin_url( 'admin.php?page=bentostudio-mail-statistik' );
 	$url_smtp      = admin_url( 'admin.php?page=bentostudio-mail-smtp' );
 	$url_settings  = admin_url( 'admin.php?page=bentostudio-mail-settings' );
 
-	// Data for the "Mail Statistics" card is only loaded if the user may see it.
+	// Fetch statistics parameters if permissions allow viewing.
 	if ( $can_view_statistik ) {
 		$stats        = BentostudioMail_Log_DB::get_stats();
 		$total_sent   = $stats['total'];
@@ -59,14 +59,14 @@ function bentostudiomail_render_module_general() {
 		$max_entries     = (int) get_option( 'bentostudiomail_statistik_max_entries', 0 );
 		$effective_days  = $max_days > 0 ? $max_days : 14;
 		$effective_limit = $max_entries > 0 ? $max_entries : 10000;
+		$privacy_mode    = (bool) get_option( 'bentostudiomail_statistik_privacy_mode', 0 );
 
 		$storage_limit_text = sprintf(
-			// translators: 1: Number of days, 2: Number of entries	
+			/* translators: 1: Number of days, 2: Number of entries. */
 			esc_html__( 'Limit: %1$d days or %2$s entries', 'bentostudio-mail' ),
 			$effective_days,
 			number_format_i18n( $effective_limit )
 		);
-
 	}
 	?>
 
@@ -77,7 +77,7 @@ function bentostudiomail_render_module_general() {
 	<div class="md-grid column-3">
 
 		<?php if ( $can_view_statistik ) : ?>
-			<!-- Statistik Card (Tile 1) -->
+			<?php // Card: Mail statistics overview. ?>
 			<div class="md-card">
 				<div class="md-card-content">
 					<h2>
@@ -86,34 +86,58 @@ function bentostudiomail_render_module_general() {
 					</h2>
 					<p><?php esc_html_e( 'Evaluation of email sending and delivery rates.', 'bentostudio-mail' ); ?></p>
 
-					<div style="margin-bottom: 15px;">
+					<div>
 						<?php if ( $stat_enabled ) : ?>
-							<span class="md-status active"><?php esc_html_e( 'Enabled', 'bentostudio-mail' ); ?></span>
-							<span style="display: block; margin-top: 8px; font-size: 13px; color: var(--wp-text-secondary);">
-								<?php
-								echo esc_html__( 'Types to store', 'bentostudio-mail' ) . ' ' . esc_html( $types_text );
-								?>
-							</span>
-							<span style="display: block; margin-top: 4px; font-size: 13px; color: var(--wp-text-secondary);">
-								<?php echo esc_html( $storage_limit_text ); ?>
-							</span>
+							<div class="md-status active" style="margin-bottom: 20px;"><?php esc_html_e( 'Enabled', 'bentostudio-mail' ); ?></div>
+							<div class="md-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px;">
+								<div>
+									<div style="color: var(--wp-text-secondary);"><?php esc_html_e( 'Limit:', 'bentostudio-mail' ); ?></div>
+								</div>
+								<div>
+									<div style="color: var(--wp-text-secondary);">
+										<b style="color: var(--wp-success-text);">
+											<?php echo esc_html( number_format_i18n( $effective_days ) . ' ' . _x( 'days', 'settings field suffix', 'bentostudio-mail' ) ); ?>
+										</b>
+									</div>
+								</div>
+							</div>
+							<div class="md-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px;">
+								<div>
+									<div style="color: var(--wp-text-secondary);"><?php esc_html_e( 'Privacy Mode', 'bentostudio-mail' ); ?></div>
+								</div>
+								<div>
+									<?php if ( $privacy_mode ) : ?>
+										<div style="color: var(--wp-text-secondary);">
+											<b style="color: var(--wp-success-text);">
+												<?php esc_html_e( 'Enabled', 'bentostudio-mail' ); ?>
+											</b>
+										</div>
+									<?php else : ?>
+										<div style="color: var(--wp-text-secondary);">
+											<b style="color: var(--wp-text-dark);">
+												<?php esc_html_e( 'Disabled', 'bentostudio-mail' ); ?>
+											</b>
+										</div>
+									<?php endif; ?>
+								</div>
+							</div>
 						<?php else : ?>
-							<span class="md-status inactive"><?php esc_html_e( 'Disabled', 'bentostudio-mail' ); ?></span>
-							<span style="display: block; margin-top: 8px; font-size: 13px; color: var(--wp-text-secondary);">
+							<div class="md-status inactive" style="margin-bottom: 10px;"><?php esc_html_e( 'Disabled', 'bentostudio-mail' ); ?></div>
+							<div style="display: block; margin-top: 8px; font-size: 13px; color: var(--wp-text-secondary);">
 								<?php esc_html_e( 'No emails are being stored.', 'bentostudio-mail' ); ?>
-							</span>
+							</div>
 						<?php endif; ?>
 					</div>
 
 					<div class="md-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 0;">
 						<div>
-							<div class="md-card-value" style="font-size: 24px; margin-bottom: 2px;">
+							<div class="md-card-value" style="font-size: 24px; margin-bottom: 2px; margin-top: 0px; padding-top: 10px;">
 								<?php echo esc_html( number_format_i18n( $total_sent ) ); ?>
 							</div>
 							<div style="color: var(--wp-text-secondary);"><?php esc_html_e( 'Sent', 'bentostudio-mail' ); ?></div>
 						</div>
 						<div>
-							<div class="md-card-value" data-color="<?php echo esc_attr( $success_color ); ?>" style="font-size: 24px; margin-bottom: 2px;">
+							<div class="md-card-value" data-color="<?php echo esc_attr( $success_color ); ?>" style="font-size: 24px; margin-bottom: 2px; margin-top: 0px; padding-top: 10px;">
 								<?php echo esc_html( number_format( $success_rate, 1 ) ); ?> %
 							</div>
 							<div style="color: var(--wp-text-secondary);"><?php esc_html_e( 'Success Rate', 'bentostudio-mail' ); ?></div>
@@ -130,7 +154,7 @@ function bentostudiomail_render_module_general() {
 		<?php endif; ?>
 
 		<?php if ( $can_view_smtp ) : ?>
-			<!-- SMTP Status Card (Tile 2) -->
+			<?php // Card: SMTP connection status. ?>
 			<div class="md-card">
 				<div class="md-card-content">
 					<h2>
@@ -139,9 +163,9 @@ function bentostudiomail_render_module_general() {
 					</h2>
 					<p><?php esc_html_e( 'Status of the SMTP relay for your website email sending.', 'bentostudio-mail' ); ?></p>
 
-					<div style="margin-bottom: 20px;">
+					<div style="margin-bottom: 15px;">
 						<?php if ( $smtp_enabled && ! empty( $smtp_host ) ) : ?>
-							<span class="md-status active"><?php esc_html_e( 'Enabled', 'bentostudio-mail' ); ?></span>
+							<div class="md-status active" style="margin-bottom: 15px;"><?php esc_html_e( 'Enabled', 'bentostudio-mail' ); ?></div>
 							<span style="display: block; margin-top: 8px; font-size: 12px; color: var(--wp-text-secondary);">
 								<?php echo esc_html__( 'Server:', 'bentostudio-mail' ) . ' ' . esc_html( $smtp_host ); ?>
 							</span>
@@ -160,7 +184,7 @@ function bentostudiomail_render_module_general() {
 		<?php endif; ?>
 
 		<?php if ( $can_view_settings ) : ?>
-			<!-- Plugin Setup Card (Tile 3) -->
+			<?php // Card: Plugin setup and role permissions. ?>
 			<div class="md-card">
 				<div class="md-card-content">
 					<h2>
@@ -183,7 +207,7 @@ function bentostudiomail_render_module_general() {
 			</div>
 		<?php endif; ?>
 
-	</div><!-- .md-grid -->
+	</div>
 
 	<?php if ( $can_view_statistik ) : ?>
 
@@ -195,7 +219,7 @@ function bentostudiomail_render_module_general() {
 		</div>
 
 		<?php
-		// Load log entries only if permission exists.
+		// Fetch the latest 5 entries for the overview table.
 		$recent_log    = BentostudioMail_Log_DB::get_logs( 1, 5 );
 		$recent_emails = $recent_log['items'];
 		?>

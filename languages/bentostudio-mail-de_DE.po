@@ -721,3 +721,12 @@ msgstr "Test-E-Mail erfolgreich an %s gesendet."
 msgctxt "smtp test email error"
 msgid "Test e-mail could not be sent. Please verify your SMTP credentials and connection."
 msgstr "Test-E-Mail konnte nicht gesendet werden. Bitte überprüfen Sie Ihre SMTP-Anmeldeinformationen und Verbindung."
+
+#: modules/statistik/functions.php
+msgid "Due to the plugin settings (Settings - Privacy Mode), this content was not saved."
+msgstr "Aufgrund der Plugin-Einstellungen (Einstellungen - Privacy Mode) wurde dieser Inhalt nicht abgespeichert."
+
+#: modules/general/view.php
+msgctxt "dashboard statistics label"
+msgid "Limit:"
+msgstr "Limit:"

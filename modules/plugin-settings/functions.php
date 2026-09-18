@@ -114,6 +114,17 @@ function bentostudiomail_plugin_settings_register(): void {
 			'capability'        => 'bentostudiomail_access_settings',
 		]
 	);
+
+	register_setting(
+		'bentostudiomail_statistik_config',
+		'bentostudiomail_statistik_privacy_mode',
+		[
+			'type'              => 'integer',
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+			'capability'        => 'bentostudiomail_access_settings',
+		]
+	);
 }
 
 /**

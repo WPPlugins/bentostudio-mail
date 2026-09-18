@@ -304,7 +304,8 @@
     border-collapse: separate;
 }
 
-.wp-material-dashboard .wp-list-table thead th {
+.wp-material-dashboard .wp-list-table thead th,
+.wp-material-dashboard .wp-list-table tfoot th  {
     background: var(--wp-table-header-bg) !important;
     border-bottom: 1px solid var(--wp-border-light) !important;
     padding: 12px 12px !important;

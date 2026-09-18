@@ -598,6 +598,11 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
+#: modules/general/view.php
+msgctxt "dashboard statistics label"
+msgid "Limit:"
+msgstr ""
+
 #: modules/general/config.php:19
 msgid "Überblick"
 msgstr ""

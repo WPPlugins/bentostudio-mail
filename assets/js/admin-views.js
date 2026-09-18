@@ -45,8 +45,9 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // Toggle checkbox on row click (only for rows that have checkboxes)
-    document.querySelectorAll(".wp-list-table tbody tr").forEach(function(row) {
+    // Toggle checkbox on row click (only for non-mail-log rows that have checkboxes).
+    // Mail log rows are excluded here because their click opens the detail modal instead.
+    document.querySelectorAll(".wp-list-table tbody tr:not(.bentostudiomail-mail-log-row)").forEach(function(row) {
         row.addEventListener("click", function(e) {
             if (e.target.tagName === "INPUT" || e.target.closest('.button')) return;
 
@@ -274,20 +275,36 @@ document.addEventListener("DOMContentLoaded", function() {
          }
 
         // --- Event: row click ------------------------------------------------
+        // Clicking the checkbox column (.check-column) only selects the row;
+        // clicking any other cell opens the detail modal.
 
         document.querySelectorAll('.bentostudiomail-mail-log-row').forEach(function(row) {
-            row.addEventListener('click', function() {
+            row.addEventListener('click', function(e) {
+                // Checkbox column click: toggle checkbox, do not open modal.
+                if (e.target.closest('.check-column')) {
+                    var checkbox = row.querySelector('input[type="checkbox"]');
+                    if (checkbox && e.target !== checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                        checkbox.dispatchEvent(new Event('change'));
+                    }
+                    return;
+                }
+
+                // All other cells: open detail modal.
                 var id = row.getAttribute('data-mail-id');
                 if (!id) return;
                 openModal();
                 loadDetail(id);
             });
 
-            // Keyboard: Enter or Space activates the row
+            // Keyboard: Enter or Space on the row opens the modal.
             row.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    row.click();
+                    var id = row.getAttribute('data-mail-id');
+                    if (!id) return;
+                    openModal();
+                    loadDetail(id);
                 }
             });
         });

@@ -90,7 +90,9 @@ function bentostudiomail_statistik_log_success( array $mail_data ): void {
 	$headers_raw = $mail_data['headers'] ?? [];
 	$recipient   = bentostudiomail_statistik_normalise_recipients( $mail_data['to'] ?? '' );
 	$subject     = (string) ( $mail_data['subject'] ?? '' );
-	$body        = (string) ( $mail_data['message'] ?? '' );
+	$body        = get_option( 'bentostudiomail_statistik_privacy_mode', 0 )
+		? __( 'Due to the plugin settings (Settings - Privacy Mode), this content was not saved.', 'bentostudio-mail' )
+		: (string) ( $mail_data['message'] ?? '' );
 	$headers_str = bentostudiomail_statistik_normalise_headers( $headers_raw );
 
 	$source_label = bentostudiomail_statistik_detect_source( $subject, $headers_raw, $recipient );
@@ -134,7 +136,9 @@ function bentostudiomail_statistik_log_failure( WP_Error $error ): void {
 	$headers_raw = $mail_data['headers'] ?? [];
 	$recipient   = bentostudiomail_statistik_normalise_recipients( $mail_data['to'] ?? '' );
 	$subject     = (string) ( $mail_data['subject'] ?? '' );
-	$body        = (string) ( $mail_data['message'] ?? '' );
+	$body        = get_option( 'bentostudiomail_statistik_privacy_mode', 0 )
+		? __( 'Due to the plugin settings (Settings - Privacy Mode), this content was not saved.', 'bentostudio-mail' )
+		: (string) ( $mail_data['message'] ?? '' );
 	$headers_str = bentostudiomail_statistik_normalise_headers( $headers_raw );
 
 	BentostudioMail_Log_DB::insert(
@@ -176,6 +180,151 @@ function bentostudiomail_statistik_should_log( string $status ): bool {
 }
 
 // -------------------------------------------------------------------------
+// Bulk Actions: Log Table
+// -------------------------------------------------------------------------
+
+// Priority 1 ensures the handler runs before any admin-menu callback outputs HTML,
+// so wp_safe_redirect() can be called without "headers already sent" warnings.
+add_action( 'admin_init', 'bentostudiomail_statistik_handle_bulk_actions', 1 );
+
+/**
+ * Process bulk actions submitted from the Statistik log table.
+ *
+ * Mirrors the WordPress core pattern used in wp-admin/edit.php: the handler
+ * runs on admin_init (priority 1), verifies nonce and capability, performs
+ * the action, then redirects — before any HTML output. Preserves active
+ * filters on redirect if matching records still exist in the database.
+ *
+ * Supported actions: delete.
+ *
+ * @since 1.0.0
+ * @return void
+ */
+function bentostudiomail_statistik_handle_bulk_actions(): void {
+	// Bail early: only process requests for the Statistik admin page.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! isset( $_GET['page'] ) || 'bentostudio-mail-statistik' !== $_GET['page'] ) {
+		return;
+	}
+
+	// Resolve which bulk-action select triggered the submit (top or bottom).
+	$action = '';
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended
+	if ( isset( $_GET['action'] ) && '-1' !== $_GET['action'] ) {
+		$action = sanitize_key( wp_unslash( $_GET['action'] ) );
+	} elseif ( isset( $_GET['action2'] ) && '-1' !== $_GET['action2'] ) {
+		$action = sanitize_key( wp_unslash( $_GET['action2'] ) );
+	}
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+	if ( 'delete' !== $action ) {
+		return;
+	}
+
+	// Capability check: restrict bulk deletion to site administrators.
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You do not have permission to perform this action.', 'bentostudio-mail' ) );
+	}
+
+	// Nonce verification: matches the nonce printed by wp_nonce_field() in view.php.
+	check_admin_referer( 'bulk-bentostudiomail-logs' );
+
+	// Read and sanitize any active filters sent with the bulk action form.
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended
+	$filter_recipient = isset( $_GET['filter_recipient'] ) ? trim( wp_strip_all_tags( wp_unslash( (string) $_GET['filter_recipient'] ) ) ) : '';
+	$filter_subject   = isset( $_GET['filter_subject'] )   ? trim( wp_strip_all_tags( wp_unslash( (string) $_GET['filter_subject'] ) ) )   : '';
+	$filter_source    = isset( $_GET['filter_source'] )    ? sanitize_text_field( wp_unslash( $_GET['filter_source'] ) )                   : '';
+	$filter_status    = isset( $_GET['filter_status'] )    ? sanitize_key( wp_unslash( $_GET['filter_status'] ) )                          : '';
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+	$initial_filter_args = array_filter(
+		[
+			'filter_recipient' => $filter_recipient,
+			'filter_subject'   => $filter_subject,
+			'filter_source'    => $filter_source,
+			'filter_status'    => $filter_status,
+		]
+	);
+
+	// Fetch input array, unslash it to satisfy WPCS, and cast to array.
+	// Sanitization happens safely inside delete_by_ids() via absint().
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$raw_ids = isset( $_GET['log'] ) ? (array) wp_unslash( $_GET['log'] ) : [];
+
+	// If no items were selected, redirect back retaining the current filters.
+	if ( empty( $raw_ids ) ) {
+		$fallback_url = add_query_arg(
+			array_merge( [ 'page' => 'bentostudio-mail-statistik' ], $initial_filter_args ),
+			admin_url( 'admin.php' )
+		);
+		wp_safe_redirect( $fallback_url );
+		exit;
+	}
+
+	$deleted = BentostudioMail_Log_DB::delete_by_ids( $raw_ids );
+
+	// Determine which filters are still valid/present in the database after deletion.
+	$retained_filters = [];
+
+	if ( ! empty( $initial_filter_args ) ) {
+		$filter_options = BentostudioMail_Log_DB::get_filter_options();
+		$stats          = BentostudioMail_Log_DB::get_stats();
+
+		// Check if individual filter values still exist in the database options.
+		if ( '' !== $filter_recipient && in_array( $filter_recipient, $filter_options['recipients'], true ) ) {
+			$retained_filters['filter_recipient'] = $filter_recipient;
+		}
+
+		if ( '' !== $filter_subject && in_array( $filter_subject, $filter_options['subjects'], true ) ) {
+			$retained_filters['filter_subject'] = $filter_subject;
+		}
+
+		if ( '' !== $filter_source && in_array( $filter_source, $filter_options['sources'], true ) ) {
+			$retained_filters['filter_source'] = $filter_source;
+		}
+
+		if ( '' !== $filter_status ) {
+			if ( ( 'success' === $filter_status && $stats['success'] > 0 ) || ( 'failed' === $filter_status && $stats['failed'] > 0 ) ) {
+				$retained_filters['filter_status'] = $filter_status;
+			}
+		}
+
+		// Check if the remaining filter combination still yields at least one entry.
+		// If 0 entries remain for this filter combination, drop them so the user is not left on an empty view.
+		if ( ! empty( $retained_filters ) ) {
+			$active_check = array_filter(
+				[
+					'recipient' => $retained_filters['filter_recipient'] ?? '',
+					'subject'   => $retained_filters['filter_subject']   ?? '',
+					'source'    => $retained_filters['filter_source']    ?? '',
+					'status'    => $retained_filters['filter_status']    ?? '',
+				]
+			);
+
+			$check_results = BentostudioMail_Log_DB::get_logs( 1, 1, $active_check );
+			if ( 0 === $check_results['total'] ) {
+				$retained_filters = [];
+			}
+		}
+	}
+
+	// Redirect back with deletion notice and preserved filters (if still present).
+	$redirect_url = add_query_arg(
+		array_merge(
+			[
+				'page'    => 'bentostudio-mail-statistik',
+				'deleted' => $deleted,
+			],
+			$retained_filters
+		),
+		admin_url( 'admin.php' )
+	);
+
+	wp_safe_redirect( $redirect_url );
+	exit;
+}
+
+// -------------------------------------------------------------------------
 // AJAX: Mail Detail
 // -------------------------------------------------------------------------
 
@@ -200,8 +349,9 @@ function bentostudiomail_statistik_ajax_mail_detail(): void {
 		);
 	}
 
+	// Fetch input and unslash before parsing as integer.
 	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-	$id = absint( $_GET['id'] ?? 0 );
+	$id = isset( $_GET['id'] ) ? absint( wp_unslash( $_GET['id'] ) ) : 0;
 
 	if ( ! $id ) {
 		wp_send_json_error(
@@ -278,7 +428,7 @@ function bentostudiomail_statistik_detect_source( string $subject, $headers_raw,
 			switch ( $type ) {
 				case 'post_exists':
 					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Keine eigene Nonce möglich, da hier die Payloads von Formularen wie CF7/Gravity Forms analysiert werden.
-					$matches[] = isset( $_POST[ sanitize_key( $value ) ] );
+					$matches[] = isset( $_POST[ sanitize_key( wp_unslash( $value ) ) ] );
 					break;
 
 				case 'subject_contains':

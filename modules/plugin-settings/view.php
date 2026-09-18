@@ -4,8 +4,7 @@
  *
  * Isolated UI/HTML template. Loaded by BentostudioMail_Admin_Menu::render_settings_page().
  *
- * Rules
- * ─────
+ * Development Rules:
  * - Never execute business logic here; only read pre-computed data.
  * - Always escape all output with esc_html(), esc_attr(), esc_url(), etc.
  * - Never call wp_die() or redirect from a view file.
@@ -19,37 +18,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Renders the plugin settings and role management page.
+ *
+ * @since 1.1.0
+ *
+ * @return void
+ */
 function bentostudiomail_render_module_pluginsettings() {
 
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reines Auslesen des Tabs für die UI-Navigation, keine datenverändernde Aktion oder Formularverarbeitung.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab selection for UI navigation.
 	$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'statistik-settings';
 
-	// Get available roles and exclude Administrator.
+	// Retrieve all available roles and exclude the administrator role.
 	$all_roles = wp_roles()->get_names();
 	if ( isset( $all_roles['administrator'] ) ) {
 		unset( $all_roles['administrator'] );
 	}
 
-	// Fetch configured roles for all 4 navigation points.
+	// Fetch allowed roles for the navigation menu items.
 	$allowed_dashboard = (array) get_option( 'bentostudiomail_allowed_roles_dashboard', [] );
 	$allowed_statistik = (array) get_option( 'bentostudiomail_allowed_roles_statistik', [] );
 	$allowed_smtp      = (array) get_option( 'bentostudiomail_allowed_roles_smtp', [] );
 	$allowed_settings  = (array) get_option( 'bentostudiomail_allowed_roles_settings', [] );
 
+	// Retrieve statistics settings if the corresponding tab is active.
 	if ( 'statistik-settings' === $active_tab ) {
-		$stat_enabled = (bool) get_option( 'bentostudiomail_statistik_enabled', 1 );
-		$log_types    = (array) get_option( 'bentostudiomail_statistik_log_types', [ 'success', 'failed' ] );
-		$max_days     = (int) get_option( 'bentostudiomail_statistik_max_days', 0 );
-		$max_entries  = (int) get_option( 'bentostudiomail_statistik_max_entries', 0 );
+		$stat_enabled  = (bool) get_option( 'bentostudiomail_statistik_enabled', 1 );
+		$log_types     = (array) get_option( 'bentostudiomail_statistik_log_types', [ 'success', 'failed' ] );
+		$max_days      = (int) get_option( 'bentostudiomail_statistik_max_days', 0 );
+		$max_entries   = (int) get_option( 'bentostudiomail_statistik_max_entries', 0 );
+		$privacy_mode  = (bool) get_option( 'bentostudiomail_statistik_privacy_mode', 0 );
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reine Anzeige-Notiz nach Redirect, keine Formularverarbeitung.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice display.
 		$show_deleted_notice = isset( $_GET['deleted'] ) && '1' === $_GET['deleted'];
 	}
 	?>
 
 	<?php if ( 'statistik-settings' === $active_tab ) : ?>
 
-		<?php if ( $show_deleted_notice ) : ?>
+		<?php if ( ! empty( $show_deleted_notice ) ) : ?>
 			<div class="notice notice-success is-dismissible">
 				<p><?php esc_html_e( 'All log entries have been deleted.', 'bentostudio-mail' ); ?></p>
 			</div>
@@ -60,7 +68,7 @@ function bentostudiomail_render_module_pluginsettings() {
 
 			<table class="form-table" role="presentation">
 
-				<!-- 1. Enable / disable statistics -->
+				<?php // Field: Enable or disable statistics. ?>
 				<tr>
 					<th scope="row">
 						<?php esc_html_e( 'Statistics', 'bentostudio-mail' ); ?>
@@ -82,7 +90,7 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
-				<!-- 2. Types to store -->
+				<?php // Field: Select log types to store. ?>
 				<tr>
 					<th scope="row">
 						<?php esc_html_e( 'Types to store', 'bentostudio-mail' ); ?>
@@ -118,7 +126,7 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
-				<!-- 3. Maximum storage duration -->
+				<?php // Field: Maximum storage duration in days. ?>
 				<tr>
 					<th scope="row">
 						<label for="bentostudiomail_statistik_max_days">
@@ -143,7 +151,7 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
-				<!-- 4. Maximum number of entries -->
+				<?php // Field: Maximum number of log entries. ?>
 				<tr>
 					<th scope="row">
 						<label for="bentostudiomail_statistik_max_entries">
@@ -167,6 +175,28 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
+				<?php // Field: Privacy mode setting. ?>
+				<tr>
+					<th scope="row">
+						<?php esc_html_e( 'Privacy Mode', 'bentostudio-mail' ); ?>
+					</th>
+					<td>
+						<label>
+							<input
+								type="checkbox"
+								name="bentostudiomail_statistik_privacy_mode"
+								id="bentostudiomail_statistik_privacy_mode"
+								value="1"
+								<?php checked( $privacy_mode ); ?>
+							>
+							<?php esc_html_e( 'Do not save message body', 'bentostudio-mail' ); ?>
+						</label>
+						<p class="description">
+							<?php esc_html_e( 'When enabled, the content of emails will not be stored and will no longer be accessible in the log.', 'bentostudio-mail' ); ?>
+						</p>
+					</td>
+				</tr>
+
 			</table>
 
 			<?php submit_button(); ?>
@@ -174,7 +204,7 @@ function bentostudiomail_render_module_pluginsettings() {
 
 		<hr style="margin: 30px 0;">
 
-		<!-- 5. Delete all entries -->
+		<?php // Section: Delete all log entries. ?>
 		<h3><?php esc_html_e( 'Delete log', 'bentostudio-mail' ); ?></h3>
 		<p>
 			<?php esc_html_e( 'Permanently deletes all stored email log entries. The settings will be preserved.', 'bentostudio-mail' ); ?>
@@ -205,7 +235,7 @@ function bentostudiomail_render_module_pluginsettings() {
 			</p>
 			<table class="form-table" role="presentation">
 
-				<!-- Main item Bentostudio Mail -->
+				<?php // Field: Allowed roles for the main dashboard item. ?>
 				<tr>
 					<th scope="row">
 						<label for="bentostudiomail_allowed_roles_dashboard"><?php esc_html_e( 'Main item Bentostudio Mail', 'bentostudio-mail' ); ?></label>
@@ -222,7 +252,7 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
-				<!-- Subitem Statistics -->
+				<?php // Field: Allowed roles for the Statistics subitem. ?>
 				<tr>
 					<th scope="row">
 						<label for="bentostudiomail_allowed_roles_statistik"><?php esc_html_e( 'Subitem Statistics', 'bentostudio-mail' ); ?></label>
@@ -239,7 +269,7 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
-				<!-- Subitem SMTP Settings -->
+				<?php // Field: Allowed roles for the SMTP Settings subitem. ?>
 				<tr>
 					<th scope="row">
 						<label for="bentostudiomail_allowed_roles_smtp"><?php esc_html_e( 'Subitem SMTP Settings', 'bentostudio-mail' ); ?></label>
@@ -256,7 +286,7 @@ function bentostudiomail_render_module_pluginsettings() {
 					</td>
 				</tr>
 
-				<!-- Subitem Plugin Setup -->
+				<?php // Field: Allowed roles for the Plugin Setup subitem. ?>
 				<tr>
 					<th scope="row">
 						<label for="bentostudiomail_allowed_roles_settings"><?php esc_html_e( 'Subitem Plugin Setup', 'bentostudio-mail' ); ?></label>

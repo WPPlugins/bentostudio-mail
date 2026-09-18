@@ -4,8 +4,7 @@
  *
  * Isolated UI/HTML template. Loaded by BentostudioMail_Admin_Menu::render_module_view().
  *
- * Rules
- * ─────
+ * Development Rules:
  * - Never execute business logic here; only read pre-computed data.
  * - Always escape all output with esc_html(), esc_attr(), esc_url(), etc.
  * - Never call wp_die() or redirect from a view file.
@@ -19,12 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Renders the mail settings, connection tests, and detector status page.
+ *
+ * @since 1.0.0
+ *
+ * @return void
+ */
 function bentostudiomail_render_module_mailsettings() {
 
-	// -------------------------------------------------------------------------
-	// Live data – fetched from wp_options (replaces former mock variables)
-	// -------------------------------------------------------------------------
-
+	// Retrieve stored SMTP configuration from wp_options.
 	$smtp_enabled    = (bool) get_option( 'bentostudiomail_smtp_enabled', false );
 	$smtp_host       = (string) get_option( 'bentostudiomail_smtp_host', '' );
 	$smtp_port       = (int) get_option( 'bentostudiomail_smtp_port', 587 );
@@ -34,17 +37,13 @@ function bentostudiomail_render_module_mailsettings() {
 	$smtp_from_email = (string) get_option( 'bentostudiomail_smtp_from_email', '' );
 	$smtp_from_name  = (string) get_option( 'bentostudiomail_smtp_from_name', '' );
 
-	// SMTP connection-test result (written by bentostudiomail_mail_settings_handle_test).
-	// The transient lives for 60 s; we consume it on first page load after the test.
+	// Consume and delete the temporary SMTP connection test result transient.
 	$smtp_test_result = get_transient( 'bentostudiomail_smtp_test_result' );
 	if ( false !== $smtp_test_result ) {
 		delete_transient( 'bentostudiomail_smtp_test_result' );
 	}
 
-	// -------------------------------------------------------------------------
-	// Conflict detection – known third-party SMTP plugins
-	// -------------------------------------------------------------------------
-
+	// Define known third-party SMTP plugins for conflict detection.
 	$bentostudiomail_known_smtp_plugins = [
 		'wp-mail-smtp/wp_mail_smtp.php'                 => 'WP Mail SMTP',
 		'post-smtp/postman-smtp.php'                    => 'Post SMTP',
@@ -69,7 +68,7 @@ function bentostudiomail_render_module_mailsettings() {
 		}
 	}
 
-	// Stored password is never rendered back; only a masked placeholder if one exists.
+	// Never display plain-text passwords; render a masked placeholder if set.
 	$smtp_password_stored = (string) get_option( 'bentostudiomail_smtp_password', '' );
 	$smtp_password_value  = '' !== $smtp_password_stored ? '********' : '';
 	?>
@@ -97,7 +96,7 @@ function bentostudiomail_render_module_mailsettings() {
 
 	<div class="md-grid">
 
-		<!-- SMTP Connection card -->
+		<?php // Card: SMTP connection status and quick toggle. ?>
 		<div class="md-card">
 			<div class="md-card-content">
 				<h2>
@@ -134,7 +133,7 @@ function bentostudiomail_render_module_mailsettings() {
 			</div>
 		</div>
 
-		<!-- SMTP Diagnosis card -->
+		<?php // Card: SMTP diagnostic test trigger. ?>
 		<div class="md-card">
 			<div class="md-card-content">
 				<h2>
@@ -166,7 +165,7 @@ function bentostudiomail_render_module_mailsettings() {
 			</div>
 		</div>
 
-		<!-- Test Email card -->
+		<?php // Card: Send test email form. ?>
 		<div class="md-card">
 			<div class="md-card-content">
 				<h2>
@@ -199,7 +198,7 @@ function bentostudiomail_render_module_mailsettings() {
 			</div>
 		</div>
 
-	</div><!-- .md-grid -->
+	</div>
 
 	<?php if ( false !== $smtp_test_result ) : ?>
 		<div class="md-header">
@@ -229,69 +228,67 @@ function bentostudiomail_render_module_mailsettings() {
 
 			<div class="bentostudiomail-module-panel">
 				<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
-			<?php settings_fields( 'bentostudiomail_smtp_settings' ); ?>
+					<?php settings_fields( 'bentostudiomail_smtp_settings' ); ?>
 
-			<table class="form-table" role="presentation">
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><label for="smtp_host"><?php esc_html_e( 'SMTP Host', 'bentostudio-mail' ); ?></label></th>
+							<td><input type="text" id="smtp_host" name="bentostudiomail_smtp_host" value="<?php echo esc_attr( $smtp_host ); ?>" class="regular-text"></td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_host"><?php esc_html_e( 'SMTP Host', 'bentostudio-mail' ); ?></label></th>
-					<td><input type="text" id="smtp_host" name="bentostudiomail_smtp_host" value="<?php echo esc_attr( $smtp_host ); ?>" class="regular-text"></td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_port"><?php esc_html_e( 'SMTP Port', 'bentostudio-mail' ); ?></label></th>
+							<td><input type="number" id="smtp_port" name="bentostudiomail_smtp_port" value="<?php echo esc_attr( $smtp_port ); ?>" class="small-text"></td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_port"><?php esc_html_e( 'SMTP Port', 'bentostudio-mail' ); ?></label></th>
-					<td><input type="number" id="smtp_port" name="bentostudiomail_smtp_port" value="<?php echo esc_attr( $smtp_port ); ?>" class="small-text"></td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_secure"><?php esc_html_e( 'Encryption', 'bentostudio-mail' ); ?></label></th>
+							<td>
+								<select id="smtp_secure" name="bentostudiomail_smtp_secure">
+									<option value="none" <?php selected( $smtp_secure, 'none' ); ?>><?php esc_html_e( 'None', 'bentostudio-mail' ); ?></option>
+									<option value="tls" <?php selected( $smtp_secure, 'tls' ); ?>><?php esc_html_e( 'TLS', 'bentostudio-mail' ); ?></option>
+									<option value="ssl" <?php selected( $smtp_secure, 'ssl' ); ?>><?php esc_html_e( 'SSL', 'bentostudio-mail' ); ?></option>
+								</select>
+							</td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_secure"><?php esc_html_e( 'Encryption', 'bentostudio-mail' ); ?></label></th>
-					<td>
-						<select id="smtp_secure" name="bentostudiomail_smtp_secure">
-							<option value="none" <?php selected( $smtp_secure, 'none' ); ?>><?php esc_html_e( 'None', 'bentostudio-mail' ); ?></option>
-							<option value="tls" <?php selected( $smtp_secure, 'tls' ); ?>><?php esc_html_e( 'TLS', 'bentostudio-mail' ); ?></option>
-							<option value="ssl" <?php selected( $smtp_secure, 'ssl' ); ?>><?php esc_html_e( 'SSL', 'bentostudio-mail' ); ?></option>
-						</select>
-					</td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_auth"><?php esc_html_e( 'SMTP Authentication', 'bentostudio-mail' ); ?></label></th>
+							<td>
+								<input type="checkbox" id="smtp_auth" name="bentostudiomail_smtp_auth" value="1" <?php checked( $smtp_auth ); ?>>
+								<p class="description"><?php esc_html_e( 'Authentication required for SMTP.', 'bentostudio-mail' ); ?></p>
+							</td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_auth"><?php esc_html_e( 'SMTP Authentication', 'bentostudio-mail' ); ?></label></th>
-					<td>
-						<input type="checkbox" id="smtp_auth" name="bentostudiomail_smtp_auth" value="1" <?php checked( $smtp_auth ); ?>>
-						<p class="description"><?php esc_html_e( 'Authentication required for SMTP.', 'bentostudio-mail' ); ?></p>
-					</td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_username"><?php esc_html_e( 'SMTP Username', 'bentostudio-mail' ); ?></label></th>
+							<td><input type="text" id="smtp_username" name="bentostudiomail_smtp_username" value="<?php echo esc_attr( $smtp_username ); ?>" class="regular-text"></td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_username"><?php esc_html_e( 'SMTP Username', 'bentostudio-mail' ); ?></label></th>
-					<td><input type="text" id="smtp_username" name="bentostudiomail_smtp_username" value="<?php echo esc_attr( $smtp_username ); ?>" class="regular-text"></td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_password"><?php esc_html_e( 'SMTP Password', 'bentostudio-mail' ); ?></label></th>
+							<td>
+								<input type="password" id="smtp_password" name="bentostudiomail_smtp_password" value="<?php echo esc_attr( $smtp_password_value ); ?>" class="regular-text" autocomplete="new-password">
+							</td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_password"><?php esc_html_e( 'SMTP Password', 'bentostudio-mail' ); ?></label></th>
-					<td>
-						<input type="password" id="smtp_password" name="bentostudiomail_smtp_password" value="<?php echo esc_attr( $smtp_password_value ); ?>" class="regular-text" autocomplete="new-password">
-					</td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_from_email"><?php esc_html_e( 'Sender Email', 'bentostudio-mail' ); ?></label></th>
+							<td><input type="email" id="smtp_from_email" name="bentostudiomail_smtp_from_email" value="<?php echo esc_attr( $smtp_from_email ); ?>" class="regular-text"></td>
+						</tr>
 
-				<tr>
-					<th scope="row"><label for="smtp_from_email"><?php esc_html_e( 'Sender Email', 'bentostudio-mail' ); ?></label></th>
-					<td><input type="email" id="smtp_from_email" name="bentostudiomail_smtp_from_email" value="<?php echo esc_attr( $smtp_from_email ); ?>" class="regular-text"></td>
-				</tr>
+						<tr>
+							<th scope="row"><label for="smtp_from_name"><?php esc_html_e( 'Sender Name', 'bentostudio-mail' ); ?></label></th>
+							<td><input type="text" id="smtp_from_name" name="bentostudiomail_smtp_from_name" value="<?php echo esc_attr( $smtp_from_name ); ?>" class="regular-text"></td>
+						</tr>
+					</table>
 
-				<tr>
-					<th scope="row"><label for="smtp_from_name"><?php esc_html_e( 'Sender Name', 'bentostudio-mail' ); ?></label></th>
-					<td><input type="text" id="smtp_from_name" name="bentostudiomail_smtp_from_name" value="<?php echo esc_attr( $smtp_from_name ); ?>" class="regular-text"></td>
-				</tr>
-
-			</table>
-
-			<p class="submit">
-				<button type="submit" class="button button-primary"><?php esc_html_e( 'Save settings', 'bentostudio-mail' ); ?></button>
-			</p>
-		</form>
-			</div><!-- .bentostudiomail-module-panel -->
-		</div><!-- SMTP Configuration column -->
+					<p class="submit">
+						<button type="submit" class="button button-primary"><?php esc_html_e( 'Save settings', 'bentostudio-mail' ); ?></button>
+					</p>
+				</form>
+			</div>
+		</div>
 
 		<div>
 			<div class="md-header">
@@ -302,145 +299,141 @@ function bentostudiomail_render_module_mailsettings() {
 			</div>
 
 			<div class="bentostudiomail-module-panel">
-			<?php
-			$detector_result = Mail_Detector::detect();
+				<?php
+				$detector_result = Mail_Detector::detect();
 
-			// Determine display case.
-			// Case 1: own SMTP active and detected settings match own settings.
-			// Case 2: own SMTP active but detected settings differ.
-			// Case 3: own SMTP not active.
-			$detected_host = isset( $detector_result['details']['host'] ) ? $detector_result['details']['host'] : '';
-			$detected_port = isset( $detector_result['details']['port'] ) ? (int) $detector_result['details']['port'] : 0;
+				$detected_host = isset( $detector_result['details']['host'] ) ? $detector_result['details']['host'] : '';
+				$detected_port = isset( $detector_result['details']['port'] ) ? (int) $detector_result['details']['port'] : 0;
 
-			$settings_match = $smtp_enabled
-				&& 'smtp' === $detector_result['method']
-				&& $detected_host === $smtp_host
-				&& $detected_port === $smtp_port;
+				$settings_match = $smtp_enabled
+					&& 'smtp' === $detector_result['method']
+					&& $detected_host === $smtp_host
+					&& $detected_port === $smtp_port;
 
-			if ( $smtp_enabled && $settings_match ) :
-			?>
-				<!-- Case 1: own SMTP active, settings match -->
-				<div class="notice notice-success inline">
-					<p><?php esc_html_e( 'Current mail settings detected and active.', 'bentostudio-mail' ); ?></p>
-				</div>
+				if ( $smtp_enabled && $settings_match ) :
+					?>
+					<?php // Case 1: Plugin SMTP is active and active settings match detection. ?>
+					<div class="notice notice-success inline">
+						<p><?php esc_html_e( 'Current mail settings detected and active.', 'bentostudio-mail' ); ?></p>
+					</div>
 
-			<?php elseif ( $smtp_enabled && ! $settings_match ) : ?>
-				<!-- Case 2: own SMTP active, but detected settings differ -->
-				<div class="notice notice-warning inline" style="border-left-color: #d97706;">
-					<p><?php esc_html_e( 'Current Mailsettings different.', 'bentostudio-mail' ); ?></p>
-				</div>
+				<?php elseif ( $smtp_enabled && ! $settings_match ) : ?>
+					<?php // Case 2: Plugin SMTP is active but detected settings differ. ?>
+					<div class="notice notice-warning inline" style="border-left-color: #d97706;">
+						<p><?php esc_html_e( 'Current Mailsettings different.', 'bentostudio-mail' ); ?></p>
+					</div>
 
-				<?php if ( ! empty( $detector_result['details'] ) ) : ?>
-					<table class="form-table" role="presentation">
-						<?php foreach ( $detector_result['details'] as $key => $value ) : ?>
-							<tr>
-								<th scope="row">
-									<?php
-									switch ( $key ) {
-										case 'host':
-											$label = __( 'SMTP Host', 'bentostudio-mail' );
-											break;
-										case 'port':
-											$label = __( 'SMTP Port', 'bentostudio-mail' );
-											break;
-										case 'smtp_secure':
-											$label = __( 'Encryption', 'bentostudio-mail' );
-											break;
-										case 'smtp_auth':
-											$label = __( 'SMTP Authentication', 'bentostudio-mail' );
-											break;
-										case 'username':
-											$label = __( 'SMTP Username', 'bentostudio-mail' );
-											break;
-										case 'sendmail_path':
-											$label = __( 'Sendmail Path', 'bentostudio-mail' );
-											break;
-										default:
-											$label = ucfirst( str_replace( '_', ' ', $key ) );
-											break;
-									}
-									echo esc_html( $label );
-									?>
-								</th>
-								<td>
-									<?php
-									if ( 'smtp_auth' === $key ) {
-										echo $value ? esc_html__( 'Enabled', 'bentostudio-mail' ) : esc_html__( 'Disabled', 'bentostudio-mail' );
-									} elseif ( 'smtp_secure' === $key && 'none' === $value ) {
-										echo esc_html__( 'None', 'bentostudio-mail' );
-									} else {
-										echo esc_html( $value );
-									}
-									?>
-								</td>
-							</tr>
-						<?php endforeach; ?>
-					</table>
-				<?php endif; ?>
+					<?php if ( ! empty( $detector_result['details'] ) ) : ?>
+						<table class="form-table" role="presentation">
+							<?php foreach ( $detector_result['details'] as $key => $value ) : ?>
+								<tr>
+									<th scope="row">
+										<?php
+										switch ( $key ) {
+											case 'host':
+												$label = __( 'SMTP Host', 'bentostudio-mail' );
+												break;
+											case 'port':
+												$label = __( 'SMTP Port', 'bentostudio-mail' );
+												break;
+											case 'smtp_secure':
+												$label = __( 'Encryption', 'bentostudio-mail' );
+												break;
+											case 'smtp_auth':
+												$label = __( 'SMTP Authentication', 'bentostudio-mail' );
+												break;
+											case 'username':
+												$label = __( 'SMTP Username', 'bentostudio-mail' );
+												break;
+											case 'sendmail_path':
+												$label = __( 'Sendmail Path', 'bentostudio-mail' );
+												break;
+											default:
+												$label = ucfirst( str_replace( '_', ' ', $key ) );
+												break;
+										}
+										echo esc_html( $label );
+										?>
+									</th>
+									<td>
+										<?php
+										if ( 'smtp_auth' === $key ) {
+											echo $value ? esc_html__( 'Enabled', 'bentostudio-mail' ) : esc_html__( 'Disabled', 'bentostudio-mail' );
+										} elseif ( 'smtp_secure' === $key && 'none' === $value ) {
+											echo esc_html__( 'None', 'bentostudio-mail' );
+										} else {
+											echo esc_html( $value );
+										}
+										?>
+									</td>
+								</tr>
+							<?php endforeach; ?>
+						</table>
+					<?php endif; ?>
 
-			<?php else : ?>
-				<!-- Case 3: own SMTP not active – show detected settings as-is -->
-				<div class="notice inline" style="border-left-color: #b0b0b0 !important; background-color: #f5f5f5 !important;">
-					<p><?php echo esc_html( $detector_result['message'] ); ?></p>
-				</div>
-
-				<?php if ( ! empty( $detector_result['details'] ) ) : ?>
-					<table class="form-table" role="presentation">
-						<?php foreach ( $detector_result['details'] as $key => $value ) : ?>
-							<tr>
-								<th scope="row">
-									<?php
-									switch ( $key ) {
-										case 'host':
-											$label = __( 'SMTP Host', 'bentostudio-mail' );
-											break;
-										case 'port':
-											$label = __( 'SMTP Port', 'bentostudio-mail' );
-											break;
-										case 'smtp_secure':
-											$label = __( 'Encryption', 'bentostudio-mail' );
-											break;
-										case 'smtp_auth':
-											$label = __( 'SMTP Authentication', 'bentostudio-mail' );
-											break;
-										case 'username':
-											$label = __( 'SMTP Username', 'bentostudio-mail' );
-											break;
-										case 'sendmail_path':
-											$label = __( 'Sendmail Path', 'bentostudio-mail' );
-											break;
-										default:
-											$label = ucfirst( str_replace( '_', ' ', $key ) );
-											break;
-									}
-									echo esc_html( $label );
-									?>
-								</th>
-								<td>
-									<?php
-									if ( 'smtp_auth' === $key ) {
-										echo $value ? esc_html__( 'Enabled', 'bentostudio-mail' ) : esc_html__( 'Disabled', 'bentostudio-mail' );
-									} elseif ( 'smtp_secure' === $key && 'none' === $value ) {
-										echo esc_html__( 'None', 'bentostudio-mail' );
-									} else {
-										echo esc_html( $value );
-									}
-									?>
-								</td>
-							</tr>
-						<?php endforeach; ?>
-					</table>
 				<?php else : ?>
-					<p>
-						<?php esc_html_e( 'No additional configuration details available.', 'bentostudio-mail' ); ?>
-					</p>
-				<?php endif; ?>
+					<?php // Case 3: Plugin SMTP is inactive; render detected environment settings as-is. ?>
+					<div class="notice inline" style="border-left-color: #b0b0b0 !important; background-color: #f5f5f5 !important;">
+						<p><?php echo esc_html( $detector_result['message'] ); ?></p>
+					</div>
 
-			<?php endif; ?>
+					<?php if ( ! empty( $detector_result['details'] ) ) : ?>
+						<table class="form-table" role="presentation">
+							<?php foreach ( $detector_result['details'] as $key => $value ) : ?>
+								<tr>
+									<th scope="row">
+										<?php
+										switch ( $key ) {
+											case 'host':
+												$label = __( 'SMTP Host', 'bentostudio-mail' );
+												break;
+											case 'port':
+												$label = __( 'SMTP Port', 'bentostudio-mail' );
+												break;
+											case 'smtp_secure':
+												$label = __( 'Encryption', 'bentostudio-mail' );
+												break;
+											case 'smtp_auth':
+												$label = __( 'SMTP Authentication', 'bentostudio-mail' );
+												break;
+											case 'username':
+												$label = __( 'SMTP Username', 'bentostudio-mail' );
+												break;
+											case 'sendmail_path':
+												$label = __( 'Sendmail Path', 'bentostudio-mail' );
+												break;
+											default:
+												$label = ucfirst( str_replace( '_', ' ', $key ) );
+												break;
+										}
+										echo esc_html( $label );
+										?>
+									</th>
+									<td>
+										<?php
+										if ( 'smtp_auth' === $key ) {
+											echo $value ? esc_html__( 'Enabled', 'bentostudio-mail' ) : esc_html__( 'Disabled', 'bentostudio-mail' );
+										} elseif ( 'smtp_secure' === $key && 'none' === $value ) {
+											echo esc_html__( 'None', 'bentostudio-mail' );
+										} else {
+											echo esc_html( $value );
+										}
+										?>
+									</td>
+								</tr>
+							<?php endforeach; ?>
+						</table>
+					<?php else : ?>
+						<p>
+							<?php esc_html_e( 'No additional configuration details available.', 'bentostudio-mail' ); ?>
+						</p>
+					<?php endif; ?>
+
+				<?php endif; ?>
 
 			</div>
-		</div><!-- Current WordPress Settings column -->
+		</div>
 
-	</div><!-- .md-grid -->
+	</div>
 	<?php
 }
