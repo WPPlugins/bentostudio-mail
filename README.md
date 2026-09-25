@@ -1,6 +1,6 @@
 # Bentostudio Mail
 
-**Version:** 2.0.5
+**Version:** 2.0.6
 **Requires WordPress:** 6.2
 **Tested up to:** 7.1
 **Requires PHP:** 8.0

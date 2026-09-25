@@ -135,7 +135,7 @@ final class BentostudioMail_Log_DB {
 	 * }
 	 * @return int|false Inserted row ID, or false on DB failure.
 	 */
-	public static function insert( array $data ): int|false {
+	public static function insert( array $data ) {
 		global $wpdb;
 
 		$table   = self::get_table_name();

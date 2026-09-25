@@ -3,83 +3,59 @@ Contributors: gunther9966
 Tags: smtp, email, mail-log, email-log, gdpr
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 Requires PHP: 8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Secure SMTP mail delivery, privacy-friendly mail logging, and role-based access control for WordPress — with no external services or dependencies.
+Never lose WordPress emails again! Track, optimize, and secure SMTP delivery. GDPR compliance (EU/UK) and 100% open source.
 
 == Description ==
 
-**Secure Mail Delivery via SMTP**
+**Secure Mail Delivery**
 
-Sending mails via SMTP fixes the deliverability issues affecting all mails from WordPress. Large email providers such as Google, Office 365, or Yahoo frequently block mails sent directly from web servers — those messages either end up in the spam folder or never arrive at all.
+Sending via SMTP resolves delivery issues with WordPress emails. 
 
-With SMTP, all mails from WordPress are sent securely and reach the recipient reliably.
+Messages are securely authenticated, reliably delivered, and do not end up in spam folders. The built-in email log allows you to track emails in compliance with the GDPR (DSGVO).
 
-Should issues still occur, the integrated mail log lets you inspect every message after the fact, in a privacy-friendly and GDPR-compliant way.
+The plugin offers SMTP sending and email logging without relying on third-party providers. You retain full control over your data.
 
-**What is SMTP and how do I use it?**
+All features are completely free—no Pro version or subscription required.
 
-SMTP is the standard protocol for reliably sending messages on the web. You simply use your own email address — for example, the one you already have with your hosting or email provider — as the sender address for all emails from WordPress. The actual sending runs through your provider's mailbox; the plugin handles the configuration inside WordPress and verifies the connection.
+**Mail Log & Analytics**
 
-The advantage: you are not dependent on paid third-party sending services and retain full control over your data, since it is exchanged exclusively between your WordPress site and your own provider.
+* Logs all outgoing emails (similar to Flamingo).
+* Tracks failed delivery attempts for **quick troubleshooting**.
+* Identifies the sending source in the statistics (e.g. **Contact Form 7**, WordPress system notifications and others).
 
-**Never Lose a Message**
+**Data Privacy First**
 
-The additional "Statistics" module allows you to easily keep track of all messages sent through WordPress. Even if a delivery fails, no messages will be lost.
+* Privacy by design: All log data is stored **exclusively in your local database**—no external services, no cloud connections.
+* Fully customizable retention policy based on log count and storage duration.
+* Built-in data minimization features complying with major global privacy standards, including GDPR (EU/UK), CCPA/CPRA (California), LGPD (Brazil), PIPA (South Korea), PDPA (Singapore), and DPDPA (India).
+* Automatic deletion of outdated logs (**Data Retention Policy**).
+* New: Privacy Mode (disables storing email body content).
 
-The log can be fully configured to meet your country-specific legal requirements (such as the GDPR). You can individually define the retention period and the maximum number of logged emails. An additional Privacy Mode allows you to prevent the actual content of the messages from being saved.
+**SMTP Settings**
 
-**Log and Delivery Used Independently**
+* Simple SMTP configuration in the WordPress backend.
+* Two-step diagnostics (socket test & PHPMailer handshake) with debug log.
+* Sending of test emails and detection of other active SMTP plugins.
 
-The plugin deliberately focuses on the core functions of SMTP sending and mail logging — without external services or cloud connections. Both areas can also be used independently of each other: configure SMTP sending without logging any mails, or use the mail log without changing anything about the delivery route.
+**Access Control**
 
-**No Hidden Costs**
-
-No Pro version, no subscription. All features are freely available.
-
----
-
-**Mail Delivery**
-
-* Simple configuration of the SMTP sending method directly in the WordPress backend.
-* Monitoring of the current settings and testing tools.
-* Technically thorough two-step connection diagnostics: a raw socket probe (`fsockopen()`) followed by a full PHPMailer handshake with a captured debug transcript.
-* Send a live test email to confirm end-to-end delivery.
-* Detects other active third-party SMTP plugins automatically.
-
-**Mail Log & Statistics**
-
-* Stores sent emails (similar in principle to Flamingo).
-* Logs failed delivery attempts.
-* Captures all messages from WordPress including every installed plugin (WooCommerce, Contact Form 7, system notifications, etc.).
-* Identifies the sending source in the statistics (e.g. Contact Form 7, WordPress system notifications).
-* New: Filter log entries by subject, status, recipient, sender, and source label.
-* New: Delete individual messages from the log.
-
-**Privacy First**
-
-* Privacy-friendly by design: all data is stored exclusively in your own server's local database — no external services, no cloud connections.
-* Freely configurable retention by entry count and/or age supports the data minimisation / storage limitation principle required by data protection laws such as GDPR (EU/UK), CCPA/CPRA (California), LGPD (Brazil), PIPA (South Korea), PDPA (Singapore), and DPDPA (India).
-* Automatic deletion of older entries (Data Retention Policy).
-* New: Privacy Mode — storing message body content can be disabled optionally.
-
-**Easy Access Control**
-
-* Assign access to all views with a single click via drag and drop.
-* Uses WordPress's existing user roles (Editor, Shop Manager, etc.) — no separate permission system required.
-* Four granular capabilities, one per module page.
+* Access to the log or SMTP settings can be easily assigned to existing WordPress user roles. This allows even editors to view statistics or other settings.
 
 **Multisite Compatible**
 
-* Settings can be configured individually per single site.
-* Shared log table prevents creating countless individual tables and reduces database queries.
+* Configure settings individually for each single site.
+* Shared log table prevents database clutter and eliminates excessive separate queries.
+* **Optimized performance for large multisite networks**.
 
-**Other Technical Features**
+**Additional Technical Features**
 
-* Clean uninstall: removes the database table and every `wp_options` entry the plugin ever wrote.
+* Clean uninstall: Completely removes all database tables and settings.
+* Deleted data is permanently purged and cannot be recovered.
 
 **Support the Development**
 
@@ -90,41 +66,48 @@ Bentostudio Mail is 100% free, without any hidden costs or Pro versions. If you 
 
 == Installation ==
 
-1. Upload the `bentostudio-mail` folder to `/wp-content/plugins/`.
-2. Activate the plugin through **Plugins > Installed Plugins**.
-3. Navigate to **Bentostudio Mail > SMTP Settings** and enter your SMTP credentials.
-4. Click **Test Connection** to verify server reachability via a socket probe and PHPMailer handshake.
-5. Click **Send Test Email** to confirm end-to-end delivery.
+1. Upload the plugin folder to your WordPress installation.
+2. Activate the plugin under Plugins > Installed Plugins.
+
+**SMTP Settings**
+
+Configure your email sending options under Bentostudio Mail > SMTP Settings:
+The current connection status is displayed on the right sidebar.
+Save, test, and activate new settings effortlessly.
+SMTP sending operates independently and can be disabled at any time.
+When active, SMTP overrides default mail settings and can be verified using test emails.
+
+**Mail Log**
+
+View all outgoing WordPress emails under Bentostudio Mail > Statistics.
 
 == Frequently Asked Questions ==
 
 = Is sending via SMTP secure and reliable? =
 
-Yes. Compared to the default `PHP mail()` function used by many WordPress installations without further configuration, sending via SMTP is generally significantly more reliable.
+Yes. Compared to the standard PHP `mail()` function, which many WordPress installations use without further configuration, sending via SMTP is generally much more reliable.
 
-= What do I need for SMTP sending? =
+= What is SMTP and how do I use it? =
 
-You need an existing email mailbox with your provider or hosting company, plus its SMTP credentials (host, port, username, password).
+SMTP is a protocol for sending emails and is currently the standard for reliably sending messages on the web.
 
-= Does this plugin store SMTP passwords securely? =
+With SMTP, you simply use your own email address—for example, the one you already have with your hosting or email provider—as the sender address for all emails sent from WordPress. The actual sending takes place via your provider’s mailbox; the plugin merely handles the setup in WordPress and verifies the connection.
 
-SMTP credentials are stored in `wp_options` in plain text — the same way all core WordPress options are stored. Restrict database access and use application-specific passwords where your provider supports them.
+= Does the plugin support compliance with data protection laws such as the GDPR or CCPA? =
 
-= Does the plugin detect other active SMTP plugins? =
+All email logs are stored exclusively in the local database on your own server. The freely configurable retention period and limits support the principle of data minimization.
+Additional options for storage:
 
-Yes. Bentostudio Mail detects when other SMTP plugins are active and flags this to the user. It does not automatically disable or modify those plugins' settings — however, due to hook load order, its own `phpmailer_init` configuration controls actual mail delivery.
-
-= Does this plugin support compliance with data protection laws like GDPR or CCPA? =
-
-All mail logs are stored exclusively in your own server's local database — no data is transmitted to external services. The freely configurable retention period and entry limit support the data minimisation principle. The optional Privacy Mode prevents storing message body content. Ensuring your privacy policy and its legal basis are compliant remains your responsibility.
+- Only failed deliveries are saved
+- Email content (body text) is not stored
 
 = Can I grant editors or shop managers access to SMTP or statistics? =
 
-Yes. In **Plugin Setup > Role Assignment** you can assign any registered WordPress role to each of the four access capabilities independently.
+Yes, permissions can be managed flexibly under Plugin Settings > Role Assignment for each role and view.
 
 = What happens to my data when I uninstall the plugin? =
 
-Clicking **Delete** in the plugin list runs `uninstall.php`, which drops the `{prefix}bentostudiomail_mail_log` table and removes all plugin options from `wp_options`. No data is left behind.
+During uninstallation, all log tables and plugin settings are completely deleted.
 
 == Screenshots ==
 
@@ -136,6 +119,9 @@ Clicking **Delete** in the plugin list runs `uninstall.php`, which drops the `{p
 6. Plugin setup — role assignment for statistics and SMTP access.
 
 == Changelog ==
+
+= 2.0.6 =
+* Fix compatibility with old PHP versions (before PHP 8.0).
 
 = 2.0.5 =
 * New: Privacy Mode — storing message body content can be disabled optionally, enabling privacy-first configurations for sensitive data.
@@ -168,6 +154,9 @@ Clicking **Delete** in the plugin list runs `uninstall.php`, which drops the `{p
 * Clean uninstall script.
 
 == Upgrade Notice ==
+
+= 2.0.6 =
+Fix: Compatibility with older PHP versions.
 
 = 2.0.5 =
 New features: Privacy Mode, statistics filter, and single-message deletion. Update recommended.
