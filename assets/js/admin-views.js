@@ -175,6 +175,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 { label: 'Timestamp', value: data.sent_at },
                 { label: 'Recipient', value: data.recipient },
                 { label: 'Source', value: data.source_label },
+                { label: 'Page', value: data.origin_title
+                    ? data.origin_title + (data.origin_post_id ? ' (#' + data.origin_post_id + ')' : '')
+                    : '—' },
                 { label: 'Sending Method', value: data.sending_method },
                 { label: 'Status', html: statusHtml }
             ];

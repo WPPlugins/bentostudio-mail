@@ -3,7 +3,7 @@ Contributors: gunther9966
 Tags: smtp, email, mail-log, email-log, gdpr
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 Requires PHP: 8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,11 +16,17 @@ Never lose WordPress emails again! Track, optimize, and secure SMTP delivery. GD
 
 Sending via SMTP resolves delivery issues with WordPress emails. 
 
-Messages are securely authenticated, reliably delivered, and do not end up in spam folders. The built-in email log allows you to track emails in compliance with the GDPR (DSGVO).
+Messages are securely authenticated, reliably delivered, and do not end up in spam folders. The built-in email log allows you to track emails in compliance with the GDPR.
 
-The plugin offers SMTP sending and email logging without relying on third-party providers. You retain full control over your data.
+The plugin offers SMTP sending and email logging without relying on third-party providers. You retain full control over your data and can use both core features independently of one another.
 
 All features are completely free—no Pro version or subscription required.
+
+**SMTP Settings**
+
+* Simple SMTP configuration in the WordPress backend.
+* Two-step diagnostics (socket test & PHPMailer handshake) with debug log.
+* Sending of test emails and detection of other active SMTP plugins.
 
 **Mail Log & Analytics**
 
@@ -35,12 +41,6 @@ All features are completely free—no Pro version or subscription required.
 * Built-in data minimization features complying with major global privacy standards, including GDPR (EU/UK), CCPA/CPRA (California), LGPD (Brazil), PIPA (South Korea), PDPA (Singapore), and DPDPA (India).
 * Automatic deletion of outdated logs (**Data Retention Policy**).
 * New: Privacy Mode (disables storing email body content).
-
-**SMTP Settings**
-
-* Simple SMTP configuration in the WordPress backend.
-* Two-step diagnostics (socket test & PHPMailer handshake) with debug log.
-* Sending of test emails and detection of other active SMTP plugins.
 
 **Access Control**
 
@@ -120,6 +120,9 @@ During uninstallation, all log tables and plugin settings are completely deleted
 
 == Changelog ==
 
+= 2.0.7 =
+* New: The mail log now stores the title and ID of the page from which a mail was triggered (e.g. Contact Form 7 submissions) and shows it in the mail detail view.
+
 = 2.0.6 =
 * Fix compatibility with old PHP versions (before PHP 8.0).
 
@@ -154,6 +157,9 @@ During uninstallation, all log tables and plugin settings are completely deleted
 * Clean uninstall script.
 
 == Upgrade Notice ==
+
+= 2.0.7 =
+New: The mail log records the originating page. The log table is upgraded automatically.
 
 = 2.0.6 =
 Fix: Compatibility with older PHP versions.

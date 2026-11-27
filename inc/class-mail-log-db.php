@@ -27,7 +27,7 @@ final class BentostudioMail_Log_DB {
 	 * Schema version stored in wp_options.
 	 * Bump this constant whenever the table structure changes.
 	 */
-	const TABLE_VERSION = '3';
+	const TABLE_VERSION = '4';
 
 	/**
 	 * wp_options key used to persist the installed schema version.
@@ -95,6 +95,8 @@ final class BentostudioMail_Log_DB {
 			status VARCHAR(20) NOT NULL DEFAULT 'success',
 			error_message TEXT NOT NULL,
 			source_label VARCHAR(100) NOT NULL DEFAULT 'unknown',
+			origin_post_id BIGINT(20) UNSIGNED NOT NULL DEFAULT 0,
+			origin_title VARCHAR(255) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			KEY idx_blog_sent_at (blog_id, sent_at),
 			KEY idx_blog_status (blog_id, status)
@@ -132,6 +134,8 @@ final class BentostudioMail_Log_DB {
 	 *     @type string $status         'success' or 'failed'.
 	 *     @type string $error_message  Error text (empty string on success).
 	 *     @type string $source_label   Detected source label.
+	 *     @type int    $origin_post_id Page/post ID the mail was triggered from (0 = unknown).
+	 *     @type string $origin_title   Title of that page at send time.
 	 * }
 	 * @return int|false Inserted row ID, or false on DB failure.
 	 */
@@ -168,8 +172,10 @@ final class BentostudioMail_Log_DB {
 				'status'         => $data['status']         ?? 'success',
 				'error_message'  => $data['error_message']  ?? '',
 				'source_label'   => $data['source_label']   ?? 'unknown',
+				'origin_post_id' => absint( $data['origin_post_id'] ?? 0 ),
+				'origin_title'   => mb_substr( (string) ( $data['origin_title'] ?? '' ), 0, 255 ),
 			],
-			[ '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
+			[ '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s' ]
 		);
 
 		return false === $result ? false : (int) $wpdb->insert_id;
@@ -201,7 +207,7 @@ final class BentostudioMail_Log_DB {
 		$page    = max( 1, $page );
 		$offset  = ( $page - 1 ) * $per_page;
 
-		$select_sql = 'SELECT id, sent_at, recipient, subject, sending_method, status, source_label FROM %i WHERE blog_id = %d';
+		$select_sql = 'SELECT id, sent_at, recipient, subject, sending_method, status, source_label, origin_post_id, origin_title FROM %i WHERE blog_id = %d';
 		$count_sql  = 'SELECT COUNT(*) FROM %i WHERE blog_id = %d';
 		$args       = [ $table, $blog_id ];
 		$count_args = [ $table, $blog_id ];

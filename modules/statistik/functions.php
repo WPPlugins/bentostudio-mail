@@ -96,6 +96,7 @@ function bentostudiomail_statistik_log_success( array $mail_data ): void {
 	$headers_str = bentostudiomail_statistik_normalise_headers( $headers_raw );
 
 	$source_label = bentostudiomail_statistik_detect_source( $subject, $headers_raw, $recipient );
+	$origin       = bentostudiomail_statistik_detect_origin();
 
 	BentostudioMail_Log_DB::insert(
 		[
@@ -107,6 +108,8 @@ function bentostudiomail_statistik_log_success( array $mail_data ): void {
 			'status'         => 'success',
 			'error_message'  => '',
 			'source_label'   => $source_label,
+			'origin_post_id' => $origin['post_id'],
+			'origin_title'   => $origin['title'],
 		]
 	);
 }
@@ -140,6 +143,7 @@ function bentostudiomail_statistik_log_failure( WP_Error $error ): void {
 		? __( 'Due to the plugin settings (Settings - Privacy Mode), this content was not saved.', 'bentostudio-mail' )
 		: (string) ( $mail_data['message'] ?? '' );
 	$headers_str = bentostudiomail_statistik_normalise_headers( $headers_raw );
+	$origin      = bentostudiomail_statistik_detect_origin();
 
 	BentostudioMail_Log_DB::insert(
 		[
@@ -151,6 +155,8 @@ function bentostudiomail_statistik_log_failure( WP_Error $error ): void {
 			'status'         => 'failed',
 			'error_message'  => $error->get_error_message(),
 			'source_label'   => bentostudiomail_statistik_detect_source( $subject, $headers_raw, $recipient ),
+			'origin_post_id' => $origin['post_id'],
+			'origin_title'   => $origin['title'],
 		]
 	);
 }
@@ -381,6 +387,8 @@ function bentostudiomail_statistik_ajax_mail_detail(): void {
 			'status'         => esc_html( $record->status ),
 			'error_message'  => esc_html( $record->error_message ),
 			'source_label'   => esc_html( $record->source_label ),
+			'origin_post_id' => (int) $record->origin_post_id,
+			'origin_title'   => $record->origin_title,
 		]
 	);
 }
@@ -478,6 +486,44 @@ function bentostudiomail_statistik_detect_source( string $subject, $headers_raw,
 // -------------------------------------------------------------------------
 // Helpers
 // -------------------------------------------------------------------------
+
+/**
+ * Detect the page (post ID + title) from which the current mail was triggered.
+ *
+ * Best effort: exact for CF7, referer-based for other AJAX/REST form plugins.
+ * Returns empty values for cron, CLI and admin-originated mails.
+ *
+ * @since 2.0.7
+ * @return array{post_id:int,title:string}
+ */
+function bentostudiomail_statistik_detect_origin(): array {
+	$post_id = 0;
+
+	// CF7 sends the embedding page's ID with every submission (REST request).
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Third-party form payload, no own nonce possible.
+	if ( isset( $_POST['_wpcf7_container_post'] ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$post_id = absint( wp_unslash( $_POST['_wpcf7_container_post'] ) );
+	}
+
+	// Plain front-end request (no REST/AJAX/cron): the queried singular object is the page.
+	if ( ! $post_id && ! is_admin() && ! wp_doing_ajax() && ! wp_doing_cron() && ! defined( 'REST_REQUEST' ) && is_singular() ) {
+		$post_id = (int) get_queried_object_id();
+	}
+
+	// Fallback for other AJAX/REST form plugins: same-site referer only.
+	if ( ! $post_id && ! empty( $_SERVER['HTTP_REFERER'] ) ) {
+		$referer = esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) );
+		if ( $referer && 0 === strpos( $referer, home_url() ) ) {
+			$post_id = (int) url_to_postid( $referer );
+		}
+	}
+
+	return [
+		'post_id' => $post_id,
+		'title'   => $post_id ? wp_strip_all_tags( get_the_title( $post_id ) ) : '',
+	];
+}
 
 /**
  * Build a human-readable sending-method label from the current SMTP settings.

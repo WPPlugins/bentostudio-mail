@@ -259,7 +259,12 @@ function bentostudiomail_render_module_general() {
 							<td><span class="bentostudiomail-timestamp"><?php echo esc_html( $mail->sent_at ); ?></span></td>
 							<td><strong><?php echo esc_html( $mail->recipient ); ?></strong></td>
 							<td><?php echo esc_html( $mail->subject ); ?></td>
-							<td><span class="bentostudiomail-source-label"><?php echo esc_html( $mail->source_label ); ?></span></td>
+							<td>
+								<span class="bentostudiomail-source-label"><?php echo esc_html( $mail->source_label ); ?></span>
+								<?php if ( '' !== (string) $mail->origin_title ) : ?>
+									<small class="bentostudiomail-origin"><?php echo esc_html( $mail->origin_title . ( $mail->origin_post_id ? ' (#' . (int) $mail->origin_post_id . ')' : '' ) ); ?></small>
+								<?php endif; ?>
+							</td>
 							<td><?php echo esc_html( $mail->sending_method ); ?></td>
 							<td>
 								<?php if ( 'success' === $mail->status ) : ?>

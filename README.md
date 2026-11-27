@@ -1,6 +1,6 @@
 # Bentostudio Mail
 
-**Version:** 2.0.6
+**Version:** 2.0.7
 **Requires WordPress:** 6.2
 **Tested up to:** 7.1
 **Requires PHP:** 8.0
@@ -176,6 +176,9 @@ The mail log detail modal fetches data via `wp_ajax_bentostudiomail_get_mail_det
 ---
 
 ## Changelog
+
+### 2.0.7
+- **New:** The mail log now stores the title and ID of the page from which a mail was triggered (e.g. Contact Form 7 submissions) and shows it in the mail detail view. The log table is upgraded automatically (schema version 4).
 
 ### 2.0.4
 - **Performance:** Changed age-based log retention to run efficiently via a daily WP-Cron job instead of on every page load. The cleanup is also triggered instantly when the settings limit changes.

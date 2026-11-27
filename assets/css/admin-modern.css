@@ -550,6 +550,13 @@
     white-space: nowrap;
 }
 
+/* Originating page title shown below the source label in log tables */
+.bentostudiomail-origin {
+    display: block;
+    margin: 4px 0 0 8px;
+    color: var(--wp-text-secondary);
+}
+
 /* Sending method code chip */
 .bentostudiomail-method-code {
     background: var(--wp-bg-light) !important;
